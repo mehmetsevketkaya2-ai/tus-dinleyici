@@ -56,7 +56,12 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
   deneme sayfasında denendi, kullanıcı "Tamam" dedi ve `index.html` dosyasına geçti ("Sürüm: 11 Ekim 2026").
   Öneri kullanıcının ("sondan başa doğru sıralansa daha iyi olmaz mı"); kopyalamanın ders sırasında kalması benim
   önerimdi, "Ok" dedi. Önceki ana sayfa `24736d3`. Denemeler: notes_test ve deneme_test varsayılan olarak yeni sırayı,
-  `TUS_NEWEST_FIRST=0` ile eski sırayı dener. `deneme.html` şu an bu denemeyi gösteriyor; ana sayfayla aynı işi yapar.
+  `TUS_NEWEST_FIRST=0` ile eski sırayı dener.
+- 20 Kasım 2026: **7-hydrogen** (iki değişiklik birlikte; aşağıda "Deneme 7-hydrogen") deneme sayfasına kondu.
+  Kullanıcı Gemini 4'ü dinleyicide istedi ("Gemini 4 u koyabilir misin 3.8 yerine", "Hydrogen e geçelim"); Hydrogen
+  canlı bağlantıyı (Live API) desteklemediği için üç yol soruldu, "Soru modunda (Önerilen)" seçeneğini seçti. O
+  seçenek kapanan iki canlı modelin listeden çıkmasını da içeriyordu. Kullanıcı henüz "tamam" demedi; `index.html`
+  değişmedi. `deneme.html` şu an bu denemeyi gösteriyor.
 - Aynı denemeye bir değişiklik eklenirken deneme kimliği aynı bırakılır: kimlik değişirse deneme sayfasındaki
   notların yerine asıl sayfanınkiler kopyalanır.
 
@@ -75,6 +80,11 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
   başına gelirse çalmıyor ve notlardan ayıklıyor; cevaba eklenince sesten ayıklayamıyor. Önerilen iki önlem (kuralı
   her talimata eklenen notlara da koymak; uyarı başlayınca sesi kesmek) için kullanıcı "boşver" dedi; yapılmadı.
   Hazır talimatta bu kural var, eklenen notlarda yok: düzenlenmiş talimat kullanılıyorsa hiç olmayabilir.
+- 20 Kasım: Hydrogen'i dinleyiciye bağlamanın iki yolu seçilmedi (kullanıcı soru modunu seçti). Birinci yol, tam
+  zincir: sayfa sözü yazıya çevirir, Hydrogen'e sorar, cevabı seslendirir. Ücretsiz anahtarla yürümez, çünkü her
+  cümle bir istek olur. İkinci yol: ses 3.8 Live'da kalır, dinleyici düzeltmeden ya da cevaptan önce Hydrogen'e
+  araçla danışır; günde ~20 danışma sığar. Yalnızca konuşan model daha dikkatli olsun isteniyorsa listede zaten
+  "3.8 Live Extended Thinking" var (ücretsiz, daha yavaş); kullanıcıya söylendi.
 
 ## Çözülen sorun: ses kulaklıkta kesiliyordu (sayfadan değildi)
 
@@ -204,3 +214,62 @@ neden başkadır, o ekranın ve dökümün son satırlarının görüntüsü ist
 
 Kullanıcı üçünü tablette deneyip onayladı ("Düzeldi şimdilik"). Emirlerin ve üslubun nasıl çalıştığını ayrıca
 anlatmadı; Google'ın hatası bu süre içinde yeniden olup sayfanın toparlayıp toparlamadığı da bilinmiyor.
+
+## Deneme 7-hydrogen (20 Kasım): iki değişiklik birlikte, ayrı ayrı çıkarılabilir
+
+### 1. Soruları yazıya döken model: Gemini 4 Hydrogen
+
+Hydrogen (`gemini-4-hydrogen`, 12 Kasım 2026) yalnızca yazı üretir, Live API'yi desteklemez. Gemini 4'ün ücretsiz
+katmandaki tek modelidir. Google ücretsiz sınırları yayımlamıyor; üçüncü taraflar dakikada 5, günde 20 istek
+bildiriyor. 30 sayfalık bir ekleme 10 istek tutar.
+
+- Liste sırası: Hydrogen (önerilen), 3.8 Flash, 3.5 Flash, 3.5 Flash-Lite. Seçili model olmazsa sıradaki denenir.
+- Kayıt adı `exmodel2`: eski seçim (`exmodel`) okunmaz, herkes Hydrogen'le başlar. Deneme sarmalı `exmodel2`'yi kopyalar.
+- Hydrogen'e `temperature` gönderilmez (yok sayıyor; aralık dışı değer 400 verir). Düşünme düzeyi `medium`: 3.8
+  Flash'ın varsayılanı bu; Hydrogen'inki `high` ve daha yavaş. Google düşünme ayarını 400 ile reddederse (iletide
+  "thinking") ayar olmadan yeniden denenir.
+- Bir istek 150 sn'de yanıt almazsa sıradaki modele geçilir. Önceden "Google'a ulaşılamadı" deyip duruyordu.
+- 429'da günlük sınır yalnızca iletiden değil ayrıntılardan da ("PerDay") tanınır ve beklemeden sıradakine geçilir.
+  Önceden ileti çoğu zaman tanınmıyor, "30 sn bekle" iki kez bekleniyordu.
+- İşi yapan model durum satırına yazılır: "N soru eklendi. Yazıya döken: Gemini 4 Hydrogen." Seçili model
+  kullanılamadıysa nedeni de yazılır ("Gemini 4 Hydrogen kullanılamadı: günlük ücretsiz sınır doldu."). Geçerken
+  "… kullanılamadı (…); Gemini 3.8 Flash deneniyor…", sürerken "Sorular Gemini 4 Hydrogen ile yazıya dökülüyor…" yazar.
+- Yerel testte `&extimeout=` (ms) süreyi kısaltır; yalnızca `?ws=` ile çalışır.
+
+### 2. Kapanan iki canlı model listeden çıktı
+
+`gemini-3.1-flash-live-preview` ve `gemini-2.5-flash-native-audio-preview-12-2025` 17 Kasım 2026'da Gemini API'de
+kapandı; yerlerine `gemini-3.8-live` önerildi. Listede 3.8 Live ve 3.8 Live Extended Thinking kaldı.
+
+Eksik de giderildi: listede olmayan bir model kayıtlıysa seçim kutusu 3.8 Live gösteriyor, ama oturum kayıtlı (ölü)
+modelle açılıyordu. Artık 3.8 Live kullanılır. Yazı modeli için de aynısı yapıldı.
+
+### Denemeler (sahte Google ile)
+
+`hydrogen_test.py` depoda değildir. Yerel sunucu yazı modeli isteklerine plana göre cevap verir. Deneme sayfası ve
+ana sayfa için 65 denetimin hepsi geçti. Denetlenenler:
+
+- Hydrogen isteği: temperature yok, düşünme orta, JSON, görüntü.
+- Geçişler:
+  - 404 → 3.8 Flash.
+  - Günlük sınır → beklemeden 3.8 Flash.
+  - Dakikalık sınır → bekleyip yine Hydrogen.
+  - Düşünme reddi → ayar olmadan Hydrogen.
+  - Süre aşımı → 3.8 Flash.
+  - Hepsi uzun sürerse → "Model çok uzun sürdü".
+- Kayıt: seçim `exmodel2`'ye yazılır, eski `exmodel` okunmaz.
+- Canlı model: kayıtlı 3.1 ya da 2.5 varsa kurulum mesajında `models/gemini-3.8-live` gider; Extended Thinking korunur.
+- Deneme sarmalı: notlar bir kez kopyalanır, `tusd.` kayıtlarına yazılmaz.
+
+Aynı denetimler bugünkü ana sayfada Hydrogen ve canlı model maddelerinde başarısız oluyor; yani farkı yakalıyorlar.
+
+Yalnızca kullanıcının görebileceği şeyler:
+- Gerçek Google Hydrogen isteğini kabul ediyor mu.
+- Üç sayfalık bir istek ne kadar sürüyor.
+- Cevap anahtarı olmayan sorularda Hydrogen'in belirlediği cevaplar doğru mu.
+- Ücretsiz sınır ne zaman doluyor.
+
+Şikâyet gelirse önce durum satırındaki "Yazıya döken: …" ve "… kullanılamadı: …" kısmına bakılır.
+
+Ana sayfaya geçerken `deneme.html` dosyasından deneme sarmalı çıkarılır: başlık, robots, şerit, sürüm satırı,
+TRIAL_ID bloğu, `tusddeneme.` öneki. Sürüm satırı yeni tarihle yazılır. Önceki ana sayfa `cca8692`.

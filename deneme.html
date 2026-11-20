@@ -178,7 +178,7 @@ a { color: var(--hema); }
 </head>
 <body>
 <div class="wrap">
-  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Denenen değişiklik: notlar yeniden eskiye. “Tümünü göster”e basınca en yeni not en üstte olur; “Notları kopyala” ders sırasında (eskiden yeniye) kalır. Anahtar ve ayarlar asıl sayfadan alınır. Notlar burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
+  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Denenen değişiklikler: Soru modunda soruları yazıya döken model artık Gemini 4 Hydrogen (olmazsa Gemini 3.8 Flash); işi hangi modelin yaptığı, sayfalar eklenince altta yazar. Canlı model listesinden Google'ın 17 Kasım'da kapattığı iki eski model çıkarıldı. Anahtar ve ayarlar asıl sayfadan alınır. Notlar ve soru bankası burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
   <header>
     <h1>TUS Dinleyici <small id="tagline">Siz anlatın, o dinlesin. Yalnızca önemli bir eksik ya da yanlış olduğunda konuşur.</small></h1>
     <div class="clock" id="clock" aria-label="Süre">00:00</div>
@@ -305,8 +305,6 @@ a { color: var(--hema); }
           <select id="model">
             <option value="gemini-3.8-live">Gemini 3.8 Live (önerilen)</option>
             <option value="gemini-3.8-live-extended-thinking">Gemini 3.8 Live Extended Thinking (daha dikkatli, biraz yavaş)</option>
-            <option value="gemini-3.1-flash-live-preview">Gemini 3.1 Flash Live (eski)</option>
-            <option value="gemini-2.5-flash-native-audio-preview-12-2025">Gemini 2.5 Flash Native Audio (eski)</option>
           </select>
           <span class="hint">Ayar değişiklikleri bir sonraki başlatmada geçerli olur.</span>
         </div>
@@ -321,11 +319,12 @@ a { color: var(--hema); }
           </div>
           <label for="exModel" style="margin-top:10px">Soruları yazıya döken model</label>
           <select id="exModel">
-            <option value="gemini-3.8-flash">Gemini 3.8 Flash (önerilen)</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (önerilen)</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
             <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
             <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (daha hızlı)</option>
           </select>
-          <span class="hint">Seçili model kullanılamazsa sayfa sıradakini kendisi dener.</span>
+          <span class="hint">Seçili model kullanılamazsa sayfa sıradakini kendisi dener; işi hangi modelin yaptığı sorular eklenince yazılır.</span>
         </div>
       </div>
 
@@ -342,7 +341,7 @@ a { color: var(--hema); }
         <span><b>Kulaklık kullanın.</b> Hoparlörden çıkan ses mikrofona geri dönerse dinleyici kendi sesini sizin sözünüz sanabilir.</span>
         <span>Mikrofon izni sorulursa <b>İzin ver</b>'e basın. Sayfayı Chrome ya da Edge ile açın.</span>
       </div>
-      <div class="hint" style="margin-top:14px">Deneme sayfası (6-notlar-ters): asıl sayfa “6 Ekim 2026 (3)” + denenen değişiklik. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
+      <div class="hint" style="margin-top:14px">Deneme sayfası (7-hydrogen): asıl sayfa “11 Ekim 2026” + denenen değişiklikler. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
       <div class="hint" id="diag"></div>
     </details>
   </section>
@@ -493,9 +492,9 @@ Son bölüm (eskiden yeniye):`;
   // Deneme sayfası: kayıtlar ayrı tutulur ("tusddeneme."); asıl sayfanın kayıtları yalnızca okunur, onlara yazılmaz.
   // Anahtar ve ayarlar her açılışta asıl sayfadan alınır. Notlar ve döküm, her yeni denemede bir kez asıl sayfadan
   // kopyalanır (değişiklik hemen görülebilsin diye); sonrası ayrıdır.
-  const TRIAL_ID = "6-notlar-ters";
+  const TRIAL_ID = "7-hydrogen";
   try {
-    ["key", "silence", "voice", "model", "topic", "prompt6", "levels", "qkey", "exmodel", "lockrun"].forEach(k => { const v = localStorage.getItem("tusd." + k); if (v !== null) localStorage.setItem("tusddeneme." + k, v); else localStorage.removeItem("tusddeneme." + k); });
+    ["key", "silence", "voice", "model", "topic", "prompt6", "levels", "qkey", "exmodel2", "lockrun"].forEach(k => { const v = localStorage.getItem("tusd." + k); if (v !== null) localStorage.setItem("tusddeneme." + k, v); else localStorage.removeItem("tusddeneme." + k); });
     if (localStorage.getItem("tusddeneme.trial") !== TRIAL_ID) {
       const v = localStorage.getItem("tusd.lecture");
       if (v !== null) localStorage.setItem("tusddeneme.lecture", v); else localStorage.removeItem("tusddeneme.lecture");
@@ -538,7 +537,7 @@ Son bölüm (eskiden yeniye):`;
     topic: store.get("topic", ""),
     customPrompt: store.get("prompt6", ""),
     quizKey: store.get("qkey", ""),
-    exModel: store.get("exmodel", "gemini-3.8-flash"),
+    exModel: store.get("exmodel2", "gemini-4-hydrogen"),   // yeni kayıt adı: eski seçim ("exmodel") okunmaz, herkes Hydrogen'le başlar
     lockRun: store.get("lockrun", "1") !== "0"
   };
   // Mod: "listen" (siz anlatırsınız, o dinler) ya da "quiz" (o sorar, siz cevaplarsınız)
@@ -555,7 +554,7 @@ Son bölüm (eskiden yeniye):`;
     els.voice.value = cfg.voice;
     if (els.voice.value !== cfg.voice) els.voice.value = "Kore";
     els.model.value = cfg.model;
-    if (els.model.value !== cfg.model) els.model.value = "gemini-3.8-live";
+    if (els.model.value !== cfg.model) { els.model.value = "gemini-3.8-live"; cfg.model = els.model.value; }   // listede olmayan (ör. Google'ın kapattığı) bir model kayıtlıysa 3.8 Live kullanılır
     els.topic.value = cfg.topic;
     els.prompt.value = cfg.customPrompt || DEFAULT_PROMPT;
     els.promptStatus.textContent = cfg.customPrompt ? "Düzenlenmiş talimat kullanılıyor." : "";
@@ -564,7 +563,7 @@ Son bölüm (eskiden yeniye):`;
     els.quizKeyStatus.textContent = cfg.quizKey ? "Kayıtlı" : "";
     els.quizKeyStatus.className = cfg.quizKey ? "ok" : "hint";
     els.exModel.value = cfg.exModel;
-    if (els.exModel.value !== cfg.exModel) els.exModel.value = "gemini-3.8-flash";
+    if (els.exModel.value !== cfg.exModel) { els.exModel.value = "gemini-4-hydrogen"; cfg.exModel = els.exModel.value; }
     els.lockRun.checked = cfg.lockRun;
   }
   renderSettings();
@@ -595,7 +594,7 @@ Son bölüm (eskiden yeniye):`;
     cfg.quizKey = v; store.set("qkey", v); renderSettings(); hideAlert();
   };
   $("forgetQuizKey").onclick = () => { cfg.quizKey = ""; store.del("qkey"); renderSettings(); };
-  els.exModel.onchange = () => { cfg.exModel = els.exModel.value; store.set("exmodel", cfg.exModel); };
+  els.exModel.onchange = () => { cfg.exModel = els.exModel.value; store.set("exmodel2", cfg.exModel); };
   els.lockRun.onchange = () => { cfg.lockRun = els.lockRun.checked; store.set("lockrun", cfg.lockRun ? "1" : "0"); };
 
   function instruction() {
@@ -1659,7 +1658,8 @@ Son bölüm (eskiden yeniye):`;
   // Soru bankasından eklenen sayfalar önce Gemini'nin yazı modeliyle sorulara dökülür (sesli model PDF okuyamaz),
   // sonra sesli oturumda sırayla sorulur. Sorular talimatın içinde gider; hangi soruda olunduğu ve sonuçlar
   // soranın sözlerinin dökümünden izlenir: "Soru 7", "Doğru.", "Yanlış, …", "Geçildi, …", "Bölüm bitti."
-  const EXTRACT_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
+  const EXTRACT_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
+  const EXTRACT_TIMEOUT = (WS_OVERRIDE && parseInt(params.get("extimeout"), 10)) || 150000;   // bir isteğin en uzun süresi (ms); yerel testte kısaltılabilir
   const PAGES_PER_REQUEST = 3;      // tek istekte gönderilen sayfa sayısı
   const MAX_PAGES_PER_RUN = 30;     // bir seferde yazıya dökülen en fazla PDF sayfası
   const PAGE_PX = 1700;             // gönderilen sayfa görüntüsünün uzun kenarı
@@ -1999,14 +1999,17 @@ Kurallar:
     const arr = Array.isArray(obj) ? obj : obj && (Array.isArray(obj.sorular) ? obj.sorular : Array.isArray(obj.questions) ? obj.questions : null);
     return Array.isArray(arr) ? arr.map(normQ).filter(Boolean) : null;
   }
-  function callGemini(model, pics, json, viaQuery) {
+  function callGemini(model, pics, json, viaQuery, think) {
+    // Gemini 4 (Hydrogen) temperature'ı yok sayar. Düşünme düzeyi orta: 3.8 Flash'ın varsayılanı; Hydrogen'inki yüksek ve daha yavaş.
+    const gen4 = /^gemini-4/.test(model);
     const body = {
       contents: [{ role: "user", parts: pics.map(d => ({ inlineData: { mimeType: "image/jpeg", data: d } })).concat([{ text: EXTRACT_PROMPT }]) }],
-      generationConfig: { temperature: 0.1 }
+      generationConfig: gen4 ? {} : { temperature: 0.1 }
     };
+    if (gen4 && think) body.generationConfig.thinkingConfig = { thinkingLevel: "medium" };
     if (json) body.generationConfig.responseMimeType = "application/json";
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 150000);
+    const timer = setTimeout(() => ctl.abort(), EXTRACT_TIMEOUT);
     const key = keyNow() || "yerel-test", headers = { "Content-Type": "application/json" };
     if (!viaQuery) headers["x-goog-api-key"] = key;
     return fetch(API_BASE + "/v1beta/models/" + encodeURIComponent(model) + ":generateContent" + (viaQuery ? "?key=" + encodeURIComponent(key) : ""), {
@@ -2022,16 +2025,34 @@ Kurallar:
   // Seçili model olmazsa sıradaki denenir; Google "biraz bekle" derse beklenir.
   let exOk = null;   // bu sayfa açıkken çalıştığı görülen model: sonraki istekler doğrudan ona gider
   let exViaQuery = false;
+  let exUsed = new Set();      // bu seferki işi yapan modeller (sonuçta yazılır)
+  const exWhy = new Map();     // kullanılamayan modelin son nedeni
+  const modelName = (m) => { const o = Array.from(els.exModel.options).find(x => x.value === m); return o ? o.textContent.replace(/\s*\(.*\)\s*$/, "") : m; };
+  function whyShort(e) {
+    if (!e) return "";
+    if (e.kind === "timeout" || e.kind === "network") return e.message;
+    if (e.kind === "parse") return "anlaşılır bir yanıt vermedi";
+    if (e.kind === "http" && e.status === 429) return /limit:\s*0\b/i.test(e.message || "") ? "ücretsiz anahtarla kullanılamıyor" : e.daily ? "günlük ücretsiz sınır doldu" : "Google beklememizi istedi";
+    if (e.kind === "http" && e.status === 404) return "bu anahtarla kullanılamıyor";
+    return String(e.message || "HTTP " + e.status).slice(0, 120);
+  }
+  function exReport() {
+    if (!exUsed.size) return "";
+    let t = " Yazıya döken: " + Array.from(exUsed).map(modelName).join(", ") + ".";
+    if (exWhy.has(cfg.exModel)) t +=" " + modelName(cfg.exModel) + " kullanılamadı: " + whyShort(exWhy.get(cfg.exModel)) + ".";
+    return t;
+  }
   async function extractBatch(pics, note) {
     const first = exOk || cfg.exModel;
     const models = [first].concat([cfg.exModel].concat(EXTRACT_MODELS).filter((m, i, a) => m !== first && a.indexOf(m) === i));
     let lastErr = null;
     for (const model of models) {
-      let json = true;
+      let json = true, think = true;
       for (let attempt = 0; attempt < 5; attempt++) {
         let res, data;
-        try { res = await callGemini(model, pics, json, exViaQuery); data = await res.json().catch(() => null); }
+        try { res = await callGemini(model, pics, json, exViaQuery, think); data = await res.json().catch(() => null); }
         catch (e) {
+          if (e && e.name === "AbortError") { lastErr = { kind: "timeout", message: Math.round(EXTRACT_TIMEOUT / 1000) + " sn içinde yanıt gelmedi" }; break; }   // bu model çok uzun sürdü: sıradakine geç
           lastErr = { kind: "network", message: String(e && e.message || e) };
           if (attempt < 1) { await sleep(2500); continue; }
           throw lastErr;
@@ -2040,7 +2061,7 @@ Kurallar:
           const cand = data && data.candidates && data.candidates[0];
           const text = cand && cand.content && Array.isArray(cand.content.parts) ? cand.content.parts.filter(p => p && typeof p.text === "string" && !p.thought).map(p => p.text).join("") : "";
           const list = parseQuestions(text);
-          if (list) { exOk = model; return list; }
+          if (list) { exOk = model; exUsed.add(model); exWhy.delete(model); return list; }
           lastErr = { kind: "parse", message: (data && data.promptFeedback && data.promptFeedback.blockReason) || (cand && cand.finishReason) || "boş yanıt" };
           if (pics.length > 1) {   // yanıt sığmadı ya da engellendi: sayfaları tek tek gönder, olmayanı atla
             const out = [];
@@ -2059,10 +2080,12 @@ Kurallar:
           if (!exViaQuery) { exViaQuery = true; continue; }   // anahtar başlıkta kabul edilmediyse adreste dene
           exViaQuery = false; throw lastErr;
         }
+        if (res.status === 400 && think && /thinking/i.test(msg)) { think = false; continue; }   // düşünme ayarı kabul edilmediyse onsuz dene
         if (res.status === 400 && json && /mime|json/i.test(msg)) { json = false; continue; }
         if (res.status === 404 || /is not found|not supported for generatecontent|unknown model/i.test(msg)) break;   // sıradaki model
         if (res.status === 429) {
-          if (/limit:\s*0\b|per ?day|perday|daily/i.test(msg)) break;   // bu modelin günlük hakkı yok ya da bitti
+          // bu modelin günlük hakkı yok ya da bitti: beklemeden sıradakine geç (Google bunu çoğu zaman yalnızca ayrıntılarda, "PerDay" ile söylüyor)
+          if (/limit:\s*0\b|per ?day|perday|daily/i.test(msg) || /perday/i.test(JSON.stringify((data && data.error && data.error.details) || []))) { lastErr.daily = true; break; }
           const wait = retryDelay(data, msg);
           if (attempt < 2 && wait <= 65) { note("Google kısa bir süre beklememizi istiyor (" + Math.ceil(wait) + " sn)…"); await sleep(wait * 1000 + 500); continue; }
           break;
@@ -2070,6 +2093,9 @@ Kurallar:
         if (res.status >= 500 && attempt < 2) { await sleep(3000); continue; }
         break;
       }
+      if (lastErr) exWhy.set(model, lastErr);
+      const next = models[models.indexOf(model) + 1];
+      if (next && lastErr) note(modelName(model) + " kullanılamadı (" + whyShort(lastErr) + "); " + modelName(next) + " deneniyor…");
     }
     throw lastErr || { kind: "network", message: "bilinmeyen hata" };
   }
@@ -2079,6 +2105,7 @@ Kurallar:
     if (e && e.kind === "http" && e.status === 429) return "Yazı modelinin ücretsiz sınırı doldu. Biraz sonra ya da yarın tekrar deneyin; Ayarlar'dan başka bir model de seçebilirsiniz." + raw;
     if (e && e.kind === "http" && e.status === 404) return "Soruları yazıya dökecek model bu anahtarla kullanılamıyor." + raw;
     if (e && e.kind === "parse") return "Model anlaşılır bir yanıt vermedi. Daha az sayfayla tekrar deneyin." + raw;
+    if (e && e.kind === "timeout") return "Model çok uzun sürdü. Daha az sayfayla tekrar deneyin." + raw;
     if (e && e.kind === "network") return "Google'a ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin." + raw;
     return "Sorular çıkarılamadı." + raw;
   }
@@ -2090,7 +2117,7 @@ Kurallar:
       showAlert("<b>Önce API anahtarını girin.</b> Aşağıdaki Ayarlar bölümünde adımları bulabilirsiniz.");
       return;
     }
-    quiz.busy = true; lockQ(true); hideAlert();
+    quiz.busy = true; lockQ(true); hideAlert(); exUsed = new Set();
     const total = src.images ? src.images.length : src.to - src.from + 1;
     const before = quiz.questions.length;
     let skipped = 0;
@@ -2101,7 +2128,7 @@ Kurallar:
         qStatus("Sayfalar hazırlanıyor" + span + "…");
         const pics = [];
         for (let k = 0; k < n; k++) pics.push(src.images ? await imageJpeg(src.images[i + k]) : await pageJpeg(src.pdf, src.from + i + k));
-        qStatus("Sorular yazıya dökülüyor" + span + "… Sayfa başına birkaç saniye sürebilir.");
+        qStatus("Sorular " + modelName(exOk || cfg.exModel) + " ile yazıya dökülüyor" + span + "… Sayfa başına birkaç saniye sürebilir.");
         const list = await extractBatch(pics, (m) => qStatus(m));
         skipped += list.skipped || 0;
         list.forEach(q => { if (!quiz.questions.some(x => x.stem.slice(0, 80) === q.stem.slice(0, 80))) quiz.questions.push(q); });
@@ -2110,11 +2137,11 @@ Kurallar:
       const added = quiz.questions.slice(before);
       const vis = added.filter(q => q.visual).length, own = added.filter(q => !q.visual && q.src !== "kitap").length;
       const skip = skipped ? " " + skipped + " sayfa okunamadı ve atlandı." : "";
-      if (!added.length) qStatus("Bu sayfalarda yeni soru bulunamadı. Fotoğraf net değilse yeniden çekip deneyin." + skip, true);
-      else qStatus(added.length + " soru eklendi." + (own ? " " + own + " sorunun cevabı sayfada yoktu; cevabı model belirledi." : "") + (vis ? " " + vis + " görselli soru sesli sorulmaz." : "") + skip);
+      if (!added.length) qStatus("Bu sayfalarda yeni soru bulunamadı. Fotoğraf net değilse yeniden çekip deneyin." + skip + exReport(), true);
+      else qStatus(added.length + " soru eklendi." + (own ? " " + own + " sorunun cevabı sayfada yoktu; cevabı model belirledi." : "") + (vis ? " " + vis + " görselli soru sesli sorulmaz." : "") + skip + exReport());
     } catch (e) {
       const added = quiz.questions.length - before;
-      qStatus((added ? added + " soru eklendi, sonra durdu. " : "") + extractError(e), true);
+      qStatus((added ? added + " soru eklendi, sonra durdu. " : "") + extractError(e) + exReport(), true);
     } finally {
       quiz.busy = false; lockQ(false);
       if (!session.running && isQuiz()) { quizIdleButtons(); quizIdleState(); }
