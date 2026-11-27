@@ -178,7 +178,7 @@ a { color: var(--hema); }
 </head>
 <body>
 <div class="wrap">
-  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Denenen değişiklikler: Soru modunda soruları yazıya döken model artık Gemini 4 Hydrogen (olmazsa Gemini 3.8 Flash); işi hangi modelin yaptığı, sayfalar eklenince altta yazar. Canlı model listesinden Google'ın 17 Kasım'da kapattığı iki eski model çıkarıldı. Anahtar ve ayarlar asıl sayfadan alınır. Notlar ve soru bankası burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
+  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Denenen üç değişiklik: 1) Söze girince dinleyici hemen ve tamamen susar; kısa bir söz de susturur. 2) Dinleyici hep Türkçe konuşur; başka dilde başlarsa o söz duyurulmaz ya da hemen kesilir ve Türkçe söylemesi istenir. 3) Sizi yanlış duyup düzelttiğinde “ben de öyle dedim zaten” gibi sözlerinize tepki verir. Anahtar ve ayarlar asıl sayfadan alınır. Notlar burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
   <header>
     <h1>TUS Dinleyici <small id="tagline">Siz anlatın, o dinlesin. Yalnızca önemli bir eksik ya da yanlış olduğunda konuşur.</small></h1>
     <div class="clock" id="clock" aria-label="Süre">00:00</div>
@@ -305,6 +305,8 @@ a { color: var(--hema); }
           <select id="model">
             <option value="gemini-3.8-live">Gemini 3.8 Live (önerilen)</option>
             <option value="gemini-3.8-live-extended-thinking">Gemini 3.8 Live Extended Thinking (daha dikkatli, biraz yavaş)</option>
+            <option value="gemini-3.1-flash-live-preview">Gemini 3.1 Flash Live (eski)</option>
+            <option value="gemini-2.5-flash-native-audio-preview-12-2025">Gemini 2.5 Flash Native Audio (eski)</option>
           </select>
           <span class="hint">Ayar değişiklikleri bir sonraki başlatmada geçerli olur.</span>
         </div>
@@ -319,12 +321,11 @@ a { color: var(--hema); }
           </div>
           <label for="exModel" style="margin-top:10px">Soruları yazıya döken model</label>
           <select id="exModel">
-            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (önerilen)</option>
-            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash (önerilen)</option>
             <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
             <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (daha hızlı)</option>
           </select>
-          <span class="hint">Seçili model kullanılamazsa sayfa sıradakini kendisi dener; işi hangi modelin yaptığı sorular eklenince yazılır.</span>
+          <span class="hint">Seçili model kullanılamazsa sayfa sıradakini kendisi dener.</span>
         </div>
       </div>
 
@@ -341,7 +342,7 @@ a { color: var(--hema); }
         <span><b>Kulaklık kullanın.</b> Hoparlörden çıkan ses mikrofona geri dönerse dinleyici kendi sesini sizin sözünüz sanabilir.</span>
         <span>Mikrofon izni sorulursa <b>İzin ver</b>'e basın. Sayfayı Chrome ya da Edge ile açın.</span>
       </div>
-      <div class="hint" style="margin-top:14px">Deneme sayfası (7-hydrogen): asıl sayfa “11 Ekim 2026” + denenen değişiklikler. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
+      <div class="hint" style="margin-top:14px">Deneme sayfası (8-sus-dil-itiraz): asıl sayfa “11 Ekim 2026” + denenen değişiklikler. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
       <div class="hint" id="diag"></div>
     </details>
   </section>
@@ -377,9 +378,14 @@ Bu beş durumun dışında her seferinde yalnızca tek bir kelime söyle: "Tamam
 Aday "bitti" dediğinde ya da senden eksikleri istediğinde, anlatımda atlanan en önemli noktaları en fazla beş kısa madde olarak söyle.
 
 Her zaman Türkçe konuş. Tıbbi terimleri olduğu gibi kullanabilirsin.`;
+  // Dil: canlı model cevabın dilini her sözde yeniden seçiyor; kısa, gürültülü ya da yabancı terimli bir söz başka bir dil sanılırsa
+  // o dilde cevap verebiliyor. Google'a göre bu modellerde dil ayarı (languageCode) yok sayılır; dil talimatla, Google'ın önerdiği
+  // kalıpla söylenir. Bu not her talimatın (hazır, düzenlenmiş, soru modu) en başına konur.
+  const LANG_NOTE = `RESPOND IN TURKISH. YOU MUST RESPOND UNMISTAKABLY IN TURKISH.
+Her zaman yalnızca Türkçe konuş. Adayın sözü kısa, gürültülü ya da yabancı terimli olsa, sana başka bir dilde konuşulmuş gibi gelse bile cevabın Türkçe olsun; hiçbir durumda başka bir dile geçme. Tıbbi terimleri olduğu gibi söyleyebilirsin; cümlelerin Türkçe olsun.`;
   // Benzer sesli terimler (kromofob/kromofil gibi) yanlış duyulabiliyor; o zaman dinleyici adayı haksız yere düzeltiyordu.
   // Bu not hem hazır talimata hem kullanıcının düzenlediği talimata eklenir: emin olmadığı terimde "yanlış" demez, ne duyduğunu sorar.
-  const HEARING_NOTE = `Sesi her zaman kusursuz duyamazsın; benzer sesli tıp terimlerini birbirine karıştırabilirsin: kromofob/kromofil, hipo-/hiper-, aferent/eferent, abdüksiyon/addüksiyon, -oz/-it gibi. Bir uyarın yalnızca böyle bir terime dayanıyorsa adayın yanlış söylediğini varsayma ve "yanlış" deme: önce ne duyduğunu sor, ardından doğrusunu tek cümleyle söyle. Örnek: "Kromofil mi dedin? Sayıca en çok olan kromofoblardır." Soru sormama kuralının tek istisnası budur. Aday "kromofob dedim" gibi netleştirirse yalnızca "Tamam" de; oturumun devamında o terimi öyle anla ve aynı terim için bir daha sorma.`;
+  const HEARING_NOTE = `Sesi her zaman kusursuz duyamazsın; benzer sesli tıp terimlerini birbirine karıştırabilirsin: kromofob/kromofil, hipo-/hiper-, aferent/eferent, abdüksiyon/addüksiyon, -oz/-it gibi. Bir uyarın yalnızca böyle bir terime dayanıyorsa adayın yanlış söylediğini varsayma ve "yanlış" deme: önce ne duyduğunu sor, ardından doğrusunu tek cümleyle söyle. Örnek: "Kromofil mi dedin? Sayıca en çok olan kromofoblardır." Soru sormama kuralının tek istisnası budur. Aday "kromofob dedim", "ben de öyle dedim zaten", "öyle demedim" gibi netleştirirse ya da düzeltmene itiraz ederse "Tamam" deyip geçme, kısa bir tepki ver: onu yanlış duyduysan ya da gereksiz düzelttiysen bunu tek cümleyle kabul et ("Haklısın, yanlış duymuşum." gibi); gerçekten başka bir şey söylediyse neyi duyduğunu ve doğrusunu tek cümleyle söyle. Oturumun devamında o terimi öyle anla ve aynı terim için bir daha sorma.`;
   // Her soru duyulur bir cevap almalı: kısa ve eksiltili sorular da ("Paratiroid peki?", "Şu peki?") sorudur, hiçbir soru
   // "Tamam" ile geçiştirilmez. Bu not da hem hazır talimata hem kullanıcının düzenlediği talimata eklenir.
   const QUESTION_NOTE = `Adayın sana sorduğu her soruya duyulur bir cevap ver; bir soruya asla "Tamam" deme. "Tamam" adaya duyurulmadığı için cevap sayılmaz. Kısa ve eksiltili sorular da sorudur: "Paratiroid peki?", "Şu peki?", "Peki ya böbrek?", "Neden?" gibi bir söz, az önce konuşulan konuya göre anlaşılır; neyin sorulduğunu önceki sorudan ve cevabından çıkar, kısa ve net cevap ver. "Doğru mu?", "Değil mi?" gibi onay isteyen sorular da sorudur: az önce anlattığı doğruysa "Evet, doğru." de, yanlışsa düzelt. "Sesim geliyor mu?", "Beni duyuyor musun?" gibi konu dışı sorulara da tek cümleyle cevap ver. Bir sorunun cevabını bilmiyorsan ya da soruyu anlamadıysan bunu tek cümleyle söyle; o zaman da "Tamam" deme. Aday soru sormadan yalnızca "hı hı", "evet", "tamam", "anladım", "aynen öyle" gibi bir onay verdiyse "Tamam" de.`;
@@ -481,6 +487,26 @@ Son bölüm (eskiden yeniye):`;
     if (REPEAT_END.test(last) || REPEAT_Q_END.test(last) || REPEAT_ONLY.test(last) || (session.dialogOpen && MISSED_END.test(last))) return "yinele";
     return DO_END.test(last) ? "yap" : CHECK_END.test(last) ? "sor" : "";
   }
+  // Dinleyicinin düzeltmesine itiraz mı? ("ben de öyle dedim zaten", "zaten onu söyledim", "öyle demedim", "yanlış duydun",
+  // "kromofob dedim", "kromofob dedim, kromofil değil"). Yalnızca dinleyici az önce konuşmuşken (sohbet açıkken) sayılır.
+  // Böyle bir söze dinleyici "Tamam" deyip geçerse ya da hiçbir şey demezse itiraz bir kez de yazıyla iletilir (bkz. objectionAgain).
+  const OBJ_B = "(?:^|[\\s,.!?…])", OBJ_E = "(?=[\\s,.!?…]|$)";
+  const OBJ_SAID = "(?:dedim|söyledim|demiştim|söylemiştim|diyorum|söylüyorum|diyordum|söylüyordum)";
+  const OBJECTION_RE = new RegExp([
+    OBJ_B + "(?:ben\\s+de|ben\\s+zaten|zaten)\\s+(?:[\\p{L}'’-]+\\s+){0,5}" + OBJ_SAID + OBJ_E,
+    OBJ_B + OBJ_SAID + "\\s+(?:ya|zaten|işte|ki)" + OBJ_E,
+    OBJ_B + "(?:öyle|onu|bunu|şunu|bunları)\\s+(?:demedim|söylemedim|demiyorum|söylemiyorum)" + OBJ_E,
+    OBJ_B + "yanlış\\s+(?:duydun|duymuşsun|anladın|anlamışsın|anlıyorsun|duyuyorsun)" + OBJ_E,
+    OBJ_B + "(?:aynısını|aynı\\s+şeyi)\\s+" + OBJ_SAID + OBJ_E,
+    OBJ_B + "(?:dedim|söyledim|demiştim|söylemiştim)\\s*,?\\s+[\\p{L}'’-]+\\s+değil" + OBJ_E,
+    OBJ_B + "(?:dedim|söyledim|demiştim|söylemiştim)[\\s.!…]*$"
+  ].join("|"), "u");
+  function isObjection(text) {
+    if (!session.dialogOpen || !text) return false;
+    return OBJECTION_RE.test(text.toLocaleLowerCase("tr").replace(/["“”‘’«»]/g, " ").trim().slice(-160));
+  }
+  // İtiraza verilen cevabın baştaki kabul cümlesi ("Haklısın, yanlış duymuşum.") notlara yazılmaz; bilgi varsa o yazılır
+  const OBJ_ACK = /^[^.!?…]{0,70}(haklısın|haklısınız|yanlış duymuşum|yanlış anlamışım|yanlış duydum|demişsin|dedin|kusura bakma|pardon|özür dilerim)[^.!?…]{0,40}[.!?…]+\s*/iu;
   // İki söz aynı mı? (büyük-küçük harf ve noktalama sayılmaz)
   function plainText(x) { return (x || "").toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
   function sameText(a, b) { return plainText(a) === plainText(b); }
@@ -492,9 +518,9 @@ Son bölüm (eskiden yeniye):`;
   // Deneme sayfası: kayıtlar ayrı tutulur ("tusddeneme."); asıl sayfanın kayıtları yalnızca okunur, onlara yazılmaz.
   // Anahtar ve ayarlar her açılışta asıl sayfadan alınır. Notlar ve döküm, her yeni denemede bir kez asıl sayfadan
   // kopyalanır (değişiklik hemen görülebilsin diye); sonrası ayrıdır.
-  const TRIAL_ID = "7-hydrogen";
+  const TRIAL_ID = "8-sus-dil-itiraz";
   try {
-    ["key", "silence", "voice", "model", "topic", "prompt6", "levels", "qkey", "exmodel2", "lockrun"].forEach(k => { const v = localStorage.getItem("tusd." + k); if (v !== null) localStorage.setItem("tusddeneme." + k, v); else localStorage.removeItem("tusddeneme." + k); });
+    ["key", "silence", "voice", "model", "topic", "prompt6", "levels", "qkey", "exmodel", "lockrun"].forEach(k => { const v = localStorage.getItem("tusd." + k); if (v !== null) localStorage.setItem("tusddeneme." + k, v); else localStorage.removeItem("tusddeneme." + k); });
     if (localStorage.getItem("tusddeneme.trial") !== TRIAL_ID) {
       const v = localStorage.getItem("tusd.lecture");
       if (v !== null) localStorage.setItem("tusddeneme.lecture", v); else localStorage.removeItem("tusddeneme.lecture");
@@ -537,7 +563,7 @@ Son bölüm (eskiden yeniye):`;
     topic: store.get("topic", ""),
     customPrompt: store.get("prompt6", ""),
     quizKey: store.get("qkey", ""),
-    exModel: store.get("exmodel2", "gemini-4-hydrogen"),   // yeni kayıt adı: eski seçim ("exmodel") okunmaz, herkes Hydrogen'le başlar
+    exModel: store.get("exmodel", "gemini-3.8-flash"),
     lockRun: store.get("lockrun", "1") !== "0"
   };
   // Mod: "listen" (siz anlatırsınız, o dinler) ya da "quiz" (o sorar, siz cevaplarsınız)
@@ -554,7 +580,7 @@ Son bölüm (eskiden yeniye):`;
     els.voice.value = cfg.voice;
     if (els.voice.value !== cfg.voice) els.voice.value = "Kore";
     els.model.value = cfg.model;
-    if (els.model.value !== cfg.model) { els.model.value = "gemini-3.8-live"; cfg.model = els.model.value; }   // listede olmayan (ör. Google'ın kapattığı) bir model kayıtlıysa 3.8 Live kullanılır
+    if (els.model.value !== cfg.model) els.model.value = "gemini-3.8-live";
     els.topic.value = cfg.topic;
     els.prompt.value = cfg.customPrompt || DEFAULT_PROMPT;
     els.promptStatus.textContent = cfg.customPrompt ? "Düzenlenmiş talimat kullanılıyor." : "";
@@ -563,7 +589,7 @@ Son bölüm (eskiden yeniye):`;
     els.quizKeyStatus.textContent = cfg.quizKey ? "Kayıtlı" : "";
     els.quizKeyStatus.className = cfg.quizKey ? "ok" : "hint";
     els.exModel.value = cfg.exModel;
-    if (els.exModel.value !== cfg.exModel) { els.exModel.value = "gemini-4-hydrogen"; cfg.exModel = els.exModel.value; }
+    if (els.exModel.value !== cfg.exModel) els.exModel.value = "gemini-3.8-flash";
     els.lockRun.checked = cfg.lockRun;
   }
   renderSettings();
@@ -594,12 +620,12 @@ Son bölüm (eskiden yeniye):`;
     cfg.quizKey = v; store.set("qkey", v); renderSettings(); hideAlert();
   };
   $("forgetQuizKey").onclick = () => { cfg.quizKey = ""; store.del("qkey"); renderSettings(); };
-  els.exModel.onchange = () => { cfg.exModel = els.exModel.value; store.set("exmodel2", cfg.exModel); };
+  els.exModel.onchange = () => { cfg.exModel = els.exModel.value; store.set("exmodel", cfg.exModel); };
   els.lockRun.onchange = () => { cfg.lockRun = els.lockRun.checked; store.set("lockrun", cfg.lockRun ? "1" : "0"); };
 
   function instruction() {
     if (isQuiz()) return quizInstruction();
-    let text = (cfg.customPrompt || DEFAULT_PROMPT) + "\n\n" + HEARING_NOTE + "\n\n" + QUESTION_NOTE + "\n\n" + ORDER_NOTE + "\n\n" + WHERE_NOTE + "\n\n" + TONE_NOTE;
+    let text = LANG_NOTE + "\n\n" + (cfg.customPrompt || DEFAULT_PROMPT) + "\n\n" + HEARING_NOTE + "\n\n" + QUESTION_NOTE + "\n\n" + ORDER_NOTE + "\n\n" + WHERE_NOTE + "\n\n" + TONE_NOTE;
     const topic = els.topic.value.trim();
     if (topic) text += "\n\nBugünkü konu: " + topic + ".";
     if (session.resumed) { const lines = recapLines(); text += "\n\n" + (lines.length ? RECAP_NOTE + "\n" + lines.join("\n") : RESUME_NOTE); }
@@ -980,18 +1006,18 @@ Son bölüm (eskiden yeniye):`;
   const FLOOR_WIN = Math.ceil(8000 / CHUNK_MS);        // gürültü tabanı için son ~8 sn
   const gate = { sending: false, ring: [], quietMs: 0, hot: 0, levels: [] };
   // Dinleyici konuşurken söze girme:
-  // - Sesiniz duyulur duyulmaz (ONSET_MS) dinleyici duraklar; Google'ın "sözü kesildi" demesi beklenmez.
-  // - Kısa bir sözse (BARGE_MS'den kısa: "hı hı", "evet", ama "Paratiroid peki?" de olabilir) dinleyici kaldığı yerden sürer.
-  //   Söz atılmaz: saklanır, dinleyici sözünü bitirince iletilir; soruysa cevaplanır, yorumsa tepki alır. (Anlık sesler atılır.)
-  //   (Soru modunda kısa sesler atılır.)
-  // - BARGE_MS'den uzun konuşursanız sözünüz başından itibaren gönderilir; dinleyici duraklamış bekler.
-  //   Google "sözü kesildi" derse (ya da sözünü çoktan bitirmişse) tamamen susar; demezse (söz değil gürültüydü)
-  //   siz susunca kaldığı yerden sürer. Yani susturma anında olur, kesin kararı yine Google verir.
-  // - Eşiği ancak aşan kısık sesler (hoparlörden sızan yankı, uzaktaki konuşma) dinleyiciyi duraklatmaz;
-  //   uzun sürerse eskisi gibi yalnızca gönderilir.
+  // - Dinleyici modunda sesiniz duyulur duyulmaz (CUT_MS, ~0,25 sn) dinleyici hemen ve tamamen susar: sözünün kalanı atılır,
+  //   sözünüz baştan itibaren hemen Google'a gider, dinleyici ona cevap verir. Kısa bir söz ("dur", "hı hı", "evet") de susturur.
+  //   (27 Kasım 2026'ya kadar kısa sözde kaldığı yerden sürüyor, söz sonra iletiliyordu; kullanıcı "söze girince hemen sussun" dedi.)
+  // - Soru modunda dinleyici hemen duraklar; QUIZ_BARGE_MS'den kısa bir sesse (tabak tıkırtısı) okumayı kaldığı yerden sürdürür.
+  //   Uzunsa sözünüz gönderilir: Google "sözü kesildi" derse (ya da sözünü çoktan bitirmişse) tamamen susar, demezse siz susunca sürer.
+  // - Boş yere duraklamalar artık duraklamayı kapatmaz (eskiden iki boş duraklamadan sonra dinleyici sözünü kesmeden konuşmayı sürdürüyordu).
+  // - Eşiği ancak aşan kısık sesler (hoparlörden sızan yankı, uzaktaki konuşma) dinleyiciyi susturmaz;
+  //   BARGE_MS'den uzun sürerse eskisi gibi yalnızca gönderilir, kararı Google verir.
   const BARGE_MS = 1500;                               // "hı hı", "evet", "aynen öyle" bunun altında kalır
   const BARGE_GAP_MS = 350;                             // hece arası boşluk sayılan en uzun sessizlik
   const ONSET_MS = 190;                                 // bu kadar söz duyulunca dinleyici duraklar
+  const CUT_MS = 250;                                   // dinleyici modunda bu kadar söz duyulunca dinleyici tamamen susar (anlık tık susturmasın)
   const RESUME_GAP_MS = 500;                            // duraklamışken bu kadar sessizlik olursa kaldığı yerden sürer
   const MAX_MISSES = 2;                                 // bir konuşmada en fazla bu kadar boş yere duraklar
   const VERDICT_MS = 2000;                              // sözünüz gönderildikten sonra Google'ın kararı en az bu kadar beklenir
@@ -1047,6 +1073,12 @@ Son bölüm (eskiden yeniye):`;
     if (session.ready) rawSend(session.ws, { realtimeInput: { audioStreamEnd: true } });
     resumePlayback();
     if (palSpeaking()) speakingState();
+  }
+  // Dinleyici modunda söze girdiniz: dinleyici hemen ve tamamen susar, sözünün kalanı atılır (kesilen söz notlara " …" ile yazılır).
+  function cutIn() {
+    dropRest();
+    abortTurn(true);
+    setState("live", "Sizi dinliyor", "Sözünüz bitince cevap verir.");
   }
   // Dinleyicinin sözü bitti ya da kesildi. Bu söz sırasında boş yere çok duraklandıysa (gürültülü ortam,
   // hoparlörden mikrofona sızan ses) sonraki sözlerde daha az duraklar; ortam sakinleşince eski hâline döner.
@@ -1112,10 +1144,22 @@ Son bölüm (eskiden yeniye):`;
       }
       gate.ring.push(b64);
       if (gate.ring.length > PRE_ROLL_CHUNKS) gate.ring.shift();
-      if (!barge.onset && barge.speechMs >= ONSET_MS && barge.loud >= 2) {
-        // Söze başladınız: dinleyici hemen duraklar. Kısık sesler (sızan yankı, uğultu) duraklatmaz.
+      if (!barge.onset && barge.speechMs >= (isQuiz() ? ONSET_MS : CUT_MS) && barge.loud >= 2) {
+        // Söze başladınız. Kısık sesler (sızan yankı, uğultu) buraya gelmez.
         barge.onset = true;
-        if (barge.misses + barge.penalty < MAX_MISSES) { pausePlayback(); setState("live", "Sizi dinliyor", isQuiz() ? "Cevabınızı söyleyin; kısa bir sesse okumayı sürdürür." : "Kısa bir sözse önce cümlesini bitirir, sonra cevaplar."); }
+        if (!isQuiz()) {
+          // Dinleyici modu: dinleyici hemen ve tamamen susar; sözünüz baştan itibaren hemen gönderilir.
+          barge.active = true;
+          const out = barge.late.concat(barge.pre, barge.buf);
+          barge.late = [];
+          bargeClear();
+          gate.sending = true; gate.quietMs = 0; gate.ring = []; gate.hot = 0;
+          cutIn();
+          session.utterNo++;
+          out.forEach(sendAudio);
+          return;
+        }
+        pausePlayback(); setState("live", "Sizi dinliyor", "Cevabınızı söyleyin; kısa bir sesse okumayı sürdürür.");
       }
       if (barge.speechMs >= bargeMs()) {
         // Gerçekten söze girdiniz: sözünüz baştan itibaren gönderilir.
@@ -1148,6 +1192,7 @@ Son bölüm (eskiden yeniye):`;
         && Date.now() - session.spokeAt > stallMs()) {
       const kind = isOrder(session.userTail);
       if (kind) orderAgain(session.userTail, kind, "Duyulur bir cevap gelmedi; istek yeniden iletildi.");
+      else if (isObjection(session.userTail)) objectionAgain(session.userTail, "Duyulur bir cevap gelmedi; itirazınıza tepki vermesi istendi.");
       else if (isAsk(session.userTail)) askAgain(session.userTail, "Duyulur bir cevap gelmedi; soru yeniden soruldu.");
     }
     gate.ring.push(b64);
@@ -1294,6 +1339,7 @@ Son bölüm (eskiden yeniye):`;
     session.ws = ws; session.ready = true; session.goAway = false; session.reconnecting = false;
     session.sentAudio = false;   // bu bağlantıda henüz ses gönderilmedi
     session.serverTurnOpen = false;   // sunucu şu an konuşuyor mu (ses gönderdi, "bitti" ya da "kesildi" demedi)
+    session.dropTurn = false;         // susturulan cevabın geri kalanı atılıyor mu (bkz. dropRest)
     const buffered = session.buffer; session.buffer = [];
     if (buffered.length) session.sentAudio = true;
     buffered.forEach(b64 => rawSend(ws, { realtimeInput: { audio: { data: b64, mimeType: "audio/pcm;rate=16000" } } }));
@@ -1352,20 +1398,80 @@ Son bölüm (eskiden yeniye):`;
         }
       }
     }
-    if (sc.interrupted) { session.serverTurnOpen = false; abortTurn(true); }
+    if (sc.interrupted) { session.serverTurnOpen = false; session.dropTurn = false; abortTurn(true); }
+    // Susturulan cevabın Google'ın hâlâ ürettiği geri kalanı çalınmaz, yazılmaz (bkz. dropRest)
+    const drop = !!session.dropTurn;
     if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
       for (const p of sc.modelTurn.parts) {
-        if (p.inlineData && p.inlineData.data && /audio/.test(p.inlineData.mimeType || "audio/pcm")) { session.serverTurnOpen = true; palAudio(p.inlineData.data, p.inlineData.mimeType); }
+        if (p.inlineData && p.inlineData.data && /audio/.test(p.inlineData.mimeType || "audio/pcm")) { session.serverTurnOpen = true; if (!drop) palAudio(p.inlineData.data, p.inlineData.mimeType); }
       }
     }
-    if (sc.outputTranscription && sc.outputTranscription.text) palText(sc.outputTranscription.text);
+    if (sc.outputTranscription && sc.outputTranscription.text && !drop) palText(sc.outputTranscription.text);
     if (sc.turnComplete) {
       session.serverTurnOpen = false;
       session.faults = 0;   // dinleyici bir cevabı bitirdi: oturum sağlıklı (bkz. onClose)
+      if (drop) { session.dropTurn = false; session.expectingAnswer = false; return; }   // susturulan cevap bitti
       // Söze girmiştiniz, dinleyici duraklamış Google'ın kararını bekliyordu; Google sözünü bitirdi, artık "kesildi" demez
       if (barge.wait && audio.paused) abortTurn(true);
       turnDone();
     }
+  }
+
+  // ---------- Cevabın dili ----------
+  // Dökümüne bakılarak cevabın Türkçe olup olmadığına karar verilir: "tr" Türkçe · "other" başka dil · "" henüz belli değil.
+  // Türkçe izi: ç ğ ı ö ş ü İ harfleri ya da sık Türkçe sözcükler. Başka dil izi: Latin dışı yazı, "ə" (Azerice) ya da başka dillerin
+  // sık sözcükleri ("the", "is", "que", "und" …). Tıbbi terimler (Latince, İngilizce) iki yana da sayılmaz.
+  // mode: "early" cevap gelirken (ilk sözcüklerden karar: tek bir yabancı sözcük yetmez) · "final" cevap tamamlanınca ("Correct." gibi
+  // kısa bir cevap da sayılır) · "strict" cevap çalarken (yanlışlıkla susturmamak için daha çok iz aranır; İngilizce bir kısaltma cümlesi susturmasın).
+  const NON_LATIN = /[\u0370-\u03ff\u0400-\u052f\u0530-\u058f\u0590-\u05ff\u0600-\u06ff\u0700-\u08ff\u0900-\u0dff\u0e00-\u0eff\u10a0-\u10ff\u1100-\u11ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;   // Yunan, Kiril, Ermeni, İbrani, Arap, Hint, Tay, Gürcü, Kore, Japon, Çin yazıları
+  const TR_CHARS = /[çğıöşüÇĞİÖŞÜ]/;
+  const TR_WORDS = new Set(("bir ve bu ile için gibi kadar daha çok ama fakat evet hayır yok var değil doğru yanlış tamam aynen olur olarak olan oluyor sonra önce "
+    + "yani peki hem diye bunu şunu onu bunun onun hiç bazı neden nasıl nerede hangi hangisi kaç çünkü eğer ise göre karşı iki üç dört beş şimdi "
+    + "zaten sadece yalnızca sen ben biz siz bana sana ona buna böyle öyle şöyle mı mu mü şu").split(" "));
+  // Tıpta kısaltma ya da ad olarak geçenler bilerek yok: ALL, AS, OR, WHO, WAS, HAS-BLED, IM, His demeti, von Willebrand, Le Fort,
+  // La Place, Di George, Non-Hodgkin, os (kemik), Y kromozomu …
+  const FOREIGN_WORDS = new Set(("the is are were be been being and of to that this these those it its you your for with what which yes okay so but will would "
+    + "should could have had do does did there here about also just let me my we they them their she from by if then than when where how why "
+    + "some any more most very correct right exactly sure wrong true false thanks thank please "
+    + "la los las es que por con una lo como pero más muy está están sí también correcto verdad "
+    + "die das und ist nicht ein eine einen mit zu den auf für sie ich wir auch sind ja nein oder aber wird "
+    + "les est une elle nous vous qui avec pour sur oui "
+    + "che sono della gli questo anche não uma com").split(" "));
+  const LANG_WAIT_MS = 1500;   // dili henüz belli olmayan cevap en fazla bu kadar bekletilir, sonra yine çalınır
+  function langOf(text, mode) {
+    const raw = (text || "").replace(/["“”'‘’«»]/g, " ");
+    if (NON_LATIN.test(raw) || /[əƏ]/.test(raw)) return "other";
+    const words = raw.match(/\p{L}+/gu) || [];
+    let tr = 0, fr = 0;
+    for (const w of words) {
+      if (FOREIGN_WORDS.has(w.toLowerCase())) fr++;
+      else if (TR_CHARS.test(w) || TR_WORDS.has(w.toLocaleLowerCase("tr"))) tr++;
+    }
+    if (mode === "strict") return fr >= 3 && !tr ? "other" : "";
+    if (tr && tr >= fr) return "tr";
+    if (fr >= 2 && fr > 2 * tr) return "other";
+    if (mode === "final" && fr && !tr && words.length <= 3) return "other";
+    return "";
+  }
+  function lastWords(text, n) { return (text || "").split(/\s+/).filter(Boolean).slice(-n).join(" "); }
+  // Çalarken başka bir dile geçti: hemen susturulur
+  function foreignCut(t) {
+    t.foreign = true;
+    dropRest();
+    abortTurn(true);
+  }
+  // Dinleyici Türkçe dışında bir dilde konuştu: o söz duyurulmadı ya da hemen susturuldu. Türkçe söylemesi yazıyla istenir;
+  // üst üste en fazla iki kez (Türkçe bir cevap çalınınca sayaç sıfırlanır). O sırada siz konuşuyorsanız istenmez: sözünüze cevap gelecek.
+  function langAgain(t, cut) {
+    const said = stripMarks(t.text).replace(/\s+/g, " ").trim();
+    const shown = said.length > 50 ? said.slice(0, 50) + "…" : said;
+    const how = cut ? "hemen susturuldu" : "duyurulmadı";
+    if ((session.langAsks || 0) >= 2) { sysLog("Dinleyici yine Türkçe dışında bir dilde konuştu (“" + shown + "”); " + how + "."); return; }
+    if ((gate.sending && gate.quietMs < 1000) || session.paused) { sysLog("Dinleyici Türkçe dışında bir dilde konuştu (“" + shown + "”); " + how + "."); return; }
+    session.langAsks = (session.langAsks || 0) + 1;
+    gate.sending = false; gate.ring = []; gate.hot = 0; gate.quietMs = 0;   // sondaki sessizliğin gönderimi biter (akışı sendText kapatır)
+    sendText("Az önceki sözünü Türkçe dışında bir dilde söyledin; aday onu anlamadı. " + (cut ? "O sözü baştan" : "Aynı cevabı") + " şimdi Türkçe söyle ve bundan sonra hep Türkçe konuş. RESPOND IN TURKISH.",
+      "Dinleyici Türkçe dışında bir dilde konuştu (“" + shown + "”; " + how + "); Türkçe söylemesi istendi.");
   }
 
   // ---------- Dinleyicinin cevabı: önce bekletilir, dolgu sözse hiç çalınmaz ----------
@@ -1400,7 +1506,13 @@ Son bölüm (eskiden yeniye):`;
     const t = turn || newTurn();
     t.text += frag;
     if (isQuiz()) quizHear(t);
-    if (t.decided) { if (t.play && t.entry) appendTo(t.entry, frag); return; }
+    if (t.decided) {
+      if (t.play && t.entry) appendTo(t.entry, frag);
+      if (t.mutedEntry) appendTo(t.mutedEntry, frag);   // başka dilde olduğu için susturulan cevabın devamı da dökümde görünsün
+      // Çalarken başka bir dile geçtiyse hemen susturulur (son 12 sözcüğe bakılır; yanlışlıkla susturmamak için daha çok iz aranır)
+      if (t.play && !t.final && langOf(lastWords(stripMarks(t.text), 12), "strict") === "other") foreignCut(t);
+      return;
+    }
     if (!t.done) weigh(t);
   }
   function weigh(t) {
@@ -1408,9 +1520,16 @@ Son bölüm (eskiden yeniye):`;
     if (isQuiz()) { decide(t, true); return; }   // soru modunda her söz hemen çalınır
     const txt = t.text.trim();
     const gate = session.level >= 4 ? GATE_SEC : GATE_SEC_TX;
-    if (!t.question && (looksLikeQuestion(session.userTail) || inDialog())) t.question = true;
+    if (!t.objection && (session.objectionAsked || isObjection(session.userTail))) { t.objection = true; session.objectionAsked = false; } if (!t.question && (looksLikeQuestion(session.userTail) || inDialog() || t.objection)) t.question = true;
     const lower = txt.toLocaleLowerCase("tr");
     const maybeDisclaimer = DISCLAIMER_START.test(lower) && lower.length < 200;
+    // Dil: cevap Türkçe olduğu anlaşılınca çalınır; başka dildeyse hiç çalınmaz, Türkçe söylemesi istenir (bkz. langAgain).
+    // Henüz belli değilse (bir iki terim geldiyse) en fazla LANG_WAIT_MS beklenir, sonra yine çalınır.
+    if (txt && !t.asked && !isTrivial(txt, true)) {
+      const lang = langOf(stripMarks(txt), "early");
+      if (lang === "other") { t.foreign = true; decide(t, false); const e = log[log.length - 1]; if (e && e.who === "muted") t.mutedEntry = e; return; }
+      if (!lang && Date.now() - t.at < LANG_WAIT_MS) return;
+    }
     if (t.asked || (txt && !maybeDisclaimer && !fillerReply(t, txt)) || (!txt && t.sec > gate)) decide(t, true);
   }
   // Cevap yalnızca dolgu mu? Soruya ya da sohbetteki yoruma verilen kısa onay ("Evet, doğru.") cevaptır ve çalınır.
@@ -1442,9 +1561,10 @@ Son bölüm (eskiden yeniye):`;
     t.timer = setTimeout(() => {
       if (!t.decided) {
         const txt = t.text.trim();
-        if (!t.question && (looksLikeQuestion(session.userTail) || inDialog())) t.question = true;
+        if (!t.objection && (session.objectionAsked || isObjection(session.userTail))) { t.objection = true; session.objectionAsked = false; } if (!t.question && (looksLikeQuestion(session.userTail) || inDialog() || t.objection)) t.question = true;
+        if (txt && !isTrivial(txt, true) && langOf(stripMarks(txt), "final") === "other") { t.foreign = true; decide(t, false); }   // başka dilde: çalınmaz
         // Yazısı hiç gelmeyen uzun bir cevap gerçek bir uyarı olabilir; kısa ve yazısızsa dolgudur.
-        decide(t, txt ? !fillerReply(t, txt) : t.sec > (session.level >= 4 ? GATE_SEC : 2.5));
+        else decide(t, txt ? !fillerReply(t, txt) : t.sec > (session.level >= 4 ? GATE_SEC : 2.5));
       }
       finalizeTurn(t, false);
     }, 700);
@@ -1454,6 +1574,9 @@ Son bölüm (eskiden yeniye):`;
     if (turn) { if (!turn.decided) { turn.decided = true; turn.queue = []; } finalizeTurn(turn, interrupted); }
     listeningState();
   }
+  // Dinleyici, Google cevabı hâlâ üretirken susturulduysa (söze girdiniz ya da başka dilde konuştu) aynı cevabın sonradan gelen
+  // parçaları çalınmaz ve yazılmaz; Google "kesildi" ya da "bitti" deyince yeni cevaplar yine çalınır.
+  function dropRest() { if (session.serverTurnOpen) session.dropTurn = true; }
   function finalizeTurn(t, interrupted, superseded) {
     if (t.final) return;
     t.final = true; clearTimeout(t.timer);
@@ -1463,17 +1586,18 @@ Son bölüm (eskiden yeniye):`;
       curMe = null; session.userTail = "";
       quiz.lastTurn = t;
       quizTurnEnd(t, interrupted);
+      if (t.foreign) langAgain(t, interrupted);
       if (!palSpeaking()) { session.thinkingSince = 0; listeningState(); }
       return;
     }
     if (t.play && t.entry) {
       const text = t.entry.text.trim();
       if (!text && !interrupted && t.playedSec > 1.5 && session.level >= 4) addNote("(Sesli bir uyarı yaptı; bu modelde yazıya dökülemedi.)");
-      else if (text && !isTrivial(text, false)) {
+      else if (text && !t.foreign && !isTrivial(text, false)) {
         const said = stripMarks(stripDisclaimer(text)).replace(/\s+/g, " ").replace(/[\s,.;:!]*\b(devam et(ebilirsin)?|devam edebilirsin|devam)\s*[.!…]*\s*$/i, "").trim();
-        const clean = said.replace(HEARD_Q, "").trim();
-        // Yalnızca "… mi dediniz?" diye sorduysa ortada not edilecek bir bilgi yoktur
-        if (clean || !HEARD_Q.test(said)) {
+        const clean = said.replace(HEARD_Q, "").replace(t.objection ? OBJ_ACK : /$^/, "").trim();
+        // Yalnızca "… mi dediniz?" diye sorduysa ya da itiraza yalnızca "Haklısın" dediyse ortada not edilecek bir bilgi yoktur
+        if (clean || (!HEARD_Q.test(said) && !t.objection)) {
           const note = (clean || text) + (interrupted ? " …" : (/[.!?…]$/.test(clean) ? "" : "."));
           // İstek üzerine yinelenen söz notlara ikinci kez yazılmaz; önceki not yarıda kalmışsa ("… …") tamamı onun yerine geçer.
           const p = plainText(note);
@@ -1489,6 +1613,9 @@ Son bölüm (eskiden yeniye):`;
     // Bu arada yeni bir söze başladıysanız onun dökümü kalır (bkz. onServer)
     session.userTail = t.nextTail || "";
     if (!t.nextTail) curMe = null;
+    // Başka dilde konuştu: o söz duyurulmadı ya da hemen susturuldu; Türkçe söylemesi istenir
+    if (t.foreign) { if (!palSpeaking()) { session.thinkingSince = 0; listeningState(); } langAgain(t, interrupted); return; }
+    if (t.play && t.entry && t.entry.text.trim()) session.langAsks = 0;   // Türkçe bir cevap çalındı
     let again = "", order = "";
     // Dinleyici konuştuysa sohbet açılır; "söyleyecek bir şeyim yok" dediyse kapanır
     if (t.play) { session.dialogOpen = true; session.dialogChars = (t.nextTail || "").length; }
@@ -1499,13 +1626,15 @@ Son bölüm (eskiden yeniye):`;
       // Emir verdiniz ama dinleyici "Tamam" ya da "Tabii" deyip geçti: istek de aynı koşullarda bir kez yazıyla iletilir.
       const can = !interrupted && !superseded && !t.asked && !t.nextTail && !talking && session.ready && !session.paused;
       if (can && (order = isOrder(words))) again = words;
+      else if (can && isObjection(words)) { again = words; order = "itiraz"; }
       else if (can && isAsk(words)) again = words;
       else session.dialogOpen = false;
     }
     if (!palSpeaking()) { session.thinkingSince = 0; listeningState(); }
     if (again) {
       const filler = stripMarks(t.text).replace(/\s+/g, " ").trim().slice(0, 40);
-      if (order) orderAgain(again, order, filler ? "Dinleyici isteğe yalnızca “" + filler + "” dedi (bu duyurulmaz); istek yeniden iletildi." : "Dinleyicinin cevabı duyulmadı; istek yeniden iletildi.");
+      if (order === "itiraz") objectionAgain(again, filler ? "Dinleyici itirazınıza yalnızca “" + filler + "” dedi (bu duyurulmaz); tepki vermesi istendi." : "Dinleyicinin cevabı duyulmadı; itirazınıza tepki vermesi istendi.");
+      else if (order) orderAgain(again, order, filler ? "Dinleyici isteğe yalnızca “" + filler + "” dedi (bu duyurulmaz); istek yeniden iletildi." : "Dinleyicinin cevabı duyulmadı; istek yeniden iletildi.");
       else askAgain(again, filler ? "Dinleyici soruya yalnızca “" + filler + "” dedi (bu duyurulmaz); soru yeniden soruldu." : "Dinleyicinin cevabı duyulmadı; soru yeniden soruldu.");
     }
   }
@@ -1539,6 +1668,16 @@ Son bölüm (eskiden yeniye):`;
     gate.sending = false; gate.ring = []; gate.hot = 0; gate.quietMs = 0;   // sondaki sessizliğin gönderimi biter (akışı sendText kapatır)
     session.userTail = ""; curMe = null;
     sendText("Sorumu cevapla: \"" + (q.length < all.length ? "…" : "") + q + "\" Kısa ve net cevap ver. \"Tamam\" deme; cevabı bilmiyorsan ya da soruyu anlamadıysan bunu bir cümleyle söyle.", why);
+  }
+  // Dinleyicinin düzeltmesine itiraz ettiniz ("ben de öyle dedim zaten") ama dinleyici "Tamam" deyip geçti ya da hiçbir şey demedi:
+  // itiraz bir kez de yazıyla iletilir, kısa bir tepki istenir (yanlış duyduysa kabul etsin). Cevabı bekletilmeden çalınır.
+  function objectionAgain(words, why) {
+    const all = words.replace(/["“”«»]/g, "'").replace(/\s+/g, " ").trim(), q = all.slice(-140);
+    const said = lastSaid();
+    gate.sending = false; gate.ring = []; gate.hot = 0; gate.quietMs = 0;   // sondaki sessizliğin gönderimi biter (akışı sendText kapatır)
+    session.userTail = ""; curMe = null; session.objectionAsked = true;   // gelecek cevap itiraza verilmiş sayılır
+    sendText((said ? "Az önce şunu söylemiştin: \"" + said + "\" " : "") + "Ben de şöyle karşılık verdim: \"" + (q.length < all.length ? "…" : "") + q + "\" "
+      + "Beni yanlış duymuş ya da gereksiz düzeltmiş olabilirsin. Buna kısa bir tepki ver: yanlış duyduysan bunu bir cümleyle kabul et; gerçekten farklı bir şey söylediysem neyi duyduğunu ve doğrusunu bir cümleyle söyle. \"Tamam\" deme.", why);
   }
   function speakingState() {
     setState("speaking live", "Konuşuyor", isQuiz() ? "Cevabı biliyorsanız sözünü kesebilirsiniz." : "Söze girerseniz hemen susar.");
@@ -1658,8 +1797,7 @@ Son bölüm (eskiden yeniye):`;
   // Soru bankasından eklenen sayfalar önce Gemini'nin yazı modeliyle sorulara dökülür (sesli model PDF okuyamaz),
   // sonra sesli oturumda sırayla sorulur. Sorular talimatın içinde gider; hangi soruda olunduğu ve sonuçlar
   // soranın sözlerinin dökümünden izlenir: "Soru 7", "Doğru.", "Yanlış, …", "Geçildi, …", "Bölüm bitti."
-  const EXTRACT_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
-  const EXTRACT_TIMEOUT = (WS_OVERRIDE && parseInt(params.get("extimeout"), 10)) || 150000;   // bir isteğin en uzun süresi (ms); yerel testte kısaltılabilir
+  const EXTRACT_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
   const PAGES_PER_REQUEST = 3;      // tek istekte gönderilen sayfa sayısı
   const MAX_PAGES_PER_RUN = 30;     // bir seferde yazıya dökülen en fazla PDF sayfası
   const PAGE_PX = 1700;             // gönderilen sayfa görüntüsünün uzun kenarı
@@ -1783,7 +1921,7 @@ Kurallar:
   function quizInstruction() {
     const todo = quizTodo();
     const first = todo.includes(quiz.cur) ? quiz.cur : todo[0];
-    const lines = [QUIZ_PROMPT, ""];
+    const lines = [LANG_NOTE, "", QUIZ_PROMPT, ""];
     if (first !== undefined) lines.push("İlk soracağın soru: Soru " + (first + 1) + ".", "");
     lines.push("SORULAR");
     todo.forEach(i => {
@@ -1999,17 +2137,14 @@ Kurallar:
     const arr = Array.isArray(obj) ? obj : obj && (Array.isArray(obj.sorular) ? obj.sorular : Array.isArray(obj.questions) ? obj.questions : null);
     return Array.isArray(arr) ? arr.map(normQ).filter(Boolean) : null;
   }
-  function callGemini(model, pics, json, viaQuery, think) {
-    // Gemini 4 (Hydrogen) temperature'ı yok sayar. Düşünme düzeyi orta: 3.8 Flash'ın varsayılanı; Hydrogen'inki yüksek ve daha yavaş.
-    const gen4 = /^gemini-4/.test(model);
+  function callGemini(model, pics, json, viaQuery) {
     const body = {
       contents: [{ role: "user", parts: pics.map(d => ({ inlineData: { mimeType: "image/jpeg", data: d } })).concat([{ text: EXTRACT_PROMPT }]) }],
-      generationConfig: gen4 ? {} : { temperature: 0.1 }
+      generationConfig: { temperature: 0.1 }
     };
-    if (gen4 && think) body.generationConfig.thinkingConfig = { thinkingLevel: "medium" };
     if (json) body.generationConfig.responseMimeType = "application/json";
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), EXTRACT_TIMEOUT);
+    const timer = setTimeout(() => ctl.abort(), 150000);
     const key = keyNow() || "yerel-test", headers = { "Content-Type": "application/json" };
     if (!viaQuery) headers["x-goog-api-key"] = key;
     return fetch(API_BASE + "/v1beta/models/" + encodeURIComponent(model) + ":generateContent" + (viaQuery ? "?key=" + encodeURIComponent(key) : ""), {
@@ -2025,34 +2160,16 @@ Kurallar:
   // Seçili model olmazsa sıradaki denenir; Google "biraz bekle" derse beklenir.
   let exOk = null;   // bu sayfa açıkken çalıştığı görülen model: sonraki istekler doğrudan ona gider
   let exViaQuery = false;
-  let exUsed = new Set();      // bu seferki işi yapan modeller (sonuçta yazılır)
-  const exWhy = new Map();     // kullanılamayan modelin son nedeni
-  const modelName = (m) => { const o = Array.from(els.exModel.options).find(x => x.value === m); return o ? o.textContent.replace(/\s*\(.*\)\s*$/, "") : m; };
-  function whyShort(e) {
-    if (!e) return "";
-    if (e.kind === "timeout" || e.kind === "network") return e.message;
-    if (e.kind === "parse") return "anlaşılır bir yanıt vermedi";
-    if (e.kind === "http" && e.status === 429) return /limit:\s*0\b/i.test(e.message || "") ? "ücretsiz anahtarla kullanılamıyor" : e.daily ? "günlük ücretsiz sınır doldu" : "Google beklememizi istedi";
-    if (e.kind === "http" && e.status === 404) return "bu anahtarla kullanılamıyor";
-    return String(e.message || "HTTP " + e.status).slice(0, 120);
-  }
-  function exReport() {
-    if (!exUsed.size) return "";
-    let t = " Yazıya döken: " + Array.from(exUsed).map(modelName).join(", ") + ".";
-    if (exWhy.has(cfg.exModel)) t +=" " + modelName(cfg.exModel) + " kullanılamadı: " + whyShort(exWhy.get(cfg.exModel)) + ".";
-    return t;
-  }
   async function extractBatch(pics, note) {
     const first = exOk || cfg.exModel;
     const models = [first].concat([cfg.exModel].concat(EXTRACT_MODELS).filter((m, i, a) => m !== first && a.indexOf(m) === i));
     let lastErr = null;
     for (const model of models) {
-      let json = true, think = true;
+      let json = true;
       for (let attempt = 0; attempt < 5; attempt++) {
         let res, data;
-        try { res = await callGemini(model, pics, json, exViaQuery, think); data = await res.json().catch(() => null); }
+        try { res = await callGemini(model, pics, json, exViaQuery); data = await res.json().catch(() => null); }
         catch (e) {
-          if (e && e.name === "AbortError") { lastErr = { kind: "timeout", message: Math.round(EXTRACT_TIMEOUT / 1000) + " sn içinde yanıt gelmedi" }; break; }   // bu model çok uzun sürdü: sıradakine geç
           lastErr = { kind: "network", message: String(e && e.message || e) };
           if (attempt < 1) { await sleep(2500); continue; }
           throw lastErr;
@@ -2061,7 +2178,7 @@ Kurallar:
           const cand = data && data.candidates && data.candidates[0];
           const text = cand && cand.content && Array.isArray(cand.content.parts) ? cand.content.parts.filter(p => p && typeof p.text === "string" && !p.thought).map(p => p.text).join("") : "";
           const list = parseQuestions(text);
-          if (list) { exOk = model; exUsed.add(model); exWhy.delete(model); return list; }
+          if (list) { exOk = model; return list; }
           lastErr = { kind: "parse", message: (data && data.promptFeedback && data.promptFeedback.blockReason) || (cand && cand.finishReason) || "boş yanıt" };
           if (pics.length > 1) {   // yanıt sığmadı ya da engellendi: sayfaları tek tek gönder, olmayanı atla
             const out = [];
@@ -2080,12 +2197,10 @@ Kurallar:
           if (!exViaQuery) { exViaQuery = true; continue; }   // anahtar başlıkta kabul edilmediyse adreste dene
           exViaQuery = false; throw lastErr;
         }
-        if (res.status === 400 && think && /thinking/i.test(msg)) { think = false; continue; }   // düşünme ayarı kabul edilmediyse onsuz dene
         if (res.status === 400 && json && /mime|json/i.test(msg)) { json = false; continue; }
         if (res.status === 404 || /is not found|not supported for generatecontent|unknown model/i.test(msg)) break;   // sıradaki model
         if (res.status === 429) {
-          // bu modelin günlük hakkı yok ya da bitti: beklemeden sıradakine geç (Google bunu çoğu zaman yalnızca ayrıntılarda, "PerDay" ile söylüyor)
-          if (/limit:\s*0\b|per ?day|perday|daily/i.test(msg) || /perday/i.test(JSON.stringify((data && data.error && data.error.details) || []))) { lastErr.daily = true; break; }
+          if (/limit:\s*0\b|per ?day|perday|daily/i.test(msg)) break;   // bu modelin günlük hakkı yok ya da bitti
           const wait = retryDelay(data, msg);
           if (attempt < 2 && wait <= 65) { note("Google kısa bir süre beklememizi istiyor (" + Math.ceil(wait) + " sn)…"); await sleep(wait * 1000 + 500); continue; }
           break;
@@ -2093,9 +2208,6 @@ Kurallar:
         if (res.status >= 500 && attempt < 2) { await sleep(3000); continue; }
         break;
       }
-      if (lastErr) exWhy.set(model, lastErr);
-      const next = models[models.indexOf(model) + 1];
-      if (next && lastErr) note(modelName(model) + " kullanılamadı (" + whyShort(lastErr) + "); " + modelName(next) + " deneniyor…");
     }
     throw lastErr || { kind: "network", message: "bilinmeyen hata" };
   }
@@ -2105,7 +2217,6 @@ Kurallar:
     if (e && e.kind === "http" && e.status === 429) return "Yazı modelinin ücretsiz sınırı doldu. Biraz sonra ya da yarın tekrar deneyin; Ayarlar'dan başka bir model de seçebilirsiniz." + raw;
     if (e && e.kind === "http" && e.status === 404) return "Soruları yazıya dökecek model bu anahtarla kullanılamıyor." + raw;
     if (e && e.kind === "parse") return "Model anlaşılır bir yanıt vermedi. Daha az sayfayla tekrar deneyin." + raw;
-    if (e && e.kind === "timeout") return "Model çok uzun sürdü. Daha az sayfayla tekrar deneyin." + raw;
     if (e && e.kind === "network") return "Google'a ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin." + raw;
     return "Sorular çıkarılamadı." + raw;
   }
@@ -2117,7 +2228,7 @@ Kurallar:
       showAlert("<b>Önce API anahtarını girin.</b> Aşağıdaki Ayarlar bölümünde adımları bulabilirsiniz.");
       return;
     }
-    quiz.busy = true; lockQ(true); hideAlert(); exUsed = new Set();
+    quiz.busy = true; lockQ(true); hideAlert();
     const total = src.images ? src.images.length : src.to - src.from + 1;
     const before = quiz.questions.length;
     let skipped = 0;
@@ -2128,7 +2239,7 @@ Kurallar:
         qStatus("Sayfalar hazırlanıyor" + span + "…");
         const pics = [];
         for (let k = 0; k < n; k++) pics.push(src.images ? await imageJpeg(src.images[i + k]) : await pageJpeg(src.pdf, src.from + i + k));
-        qStatus("Sorular " + modelName(exOk || cfg.exModel) + " ile yazıya dökülüyor" + span + "… Sayfa başına birkaç saniye sürebilir.");
+        qStatus("Sorular yazıya dökülüyor" + span + "… Sayfa başına birkaç saniye sürebilir.");
         const list = await extractBatch(pics, (m) => qStatus(m));
         skipped += list.skipped || 0;
         list.forEach(q => { if (!quiz.questions.some(x => x.stem.slice(0, 80) === q.stem.slice(0, 80))) quiz.questions.push(q); });
@@ -2137,11 +2248,11 @@ Kurallar:
       const added = quiz.questions.slice(before);
       const vis = added.filter(q => q.visual).length, own = added.filter(q => !q.visual && q.src !== "kitap").length;
       const skip = skipped ? " " + skipped + " sayfa okunamadı ve atlandı." : "";
-      if (!added.length) qStatus("Bu sayfalarda yeni soru bulunamadı. Fotoğraf net değilse yeniden çekip deneyin." + skip + exReport(), true);
-      else qStatus(added.length + " soru eklendi." + (own ? " " + own + " sorunun cevabı sayfada yoktu; cevabı model belirledi." : "") + (vis ? " " + vis + " görselli soru sesli sorulmaz." : "") + skip + exReport());
+      if (!added.length) qStatus("Bu sayfalarda yeni soru bulunamadı. Fotoğraf net değilse yeniden çekip deneyin." + skip, true);
+      else qStatus(added.length + " soru eklendi." + (own ? " " + own + " sorunun cevabı sayfada yoktu; cevabı model belirledi." : "") + (vis ? " " + vis + " görselli soru sesli sorulmaz." : "") + skip);
     } catch (e) {
       const added = quiz.questions.length - before;
-      qStatus((added ? added + " soru eklendi, sonra durdu. " : "") + extractError(e) + exReport(), true);
+      qStatus((added ? added + " soru eklendi, sonra durdu. " : "") + extractError(e), true);
     } finally {
       quiz.busy = false; lockQ(false);
       if (!session.running && isQuiz()) { quizIdleButtons(); quizIdleState(); }
@@ -2326,7 +2437,7 @@ Kurallar:
     if (isQuiz()) quizBegin(plan, fresh === "wrong");
     else { resumed = !fresh && hasLecture(); if (!resumed) clearLecture(); }
     Object.assign(session, { running: true, paused: false, ready: false, handle: null, level: levelFor(cfg.model), startedAt: Date.now(), reconnecting: false, buffer: [], textVia: "realtime", lastTextSent: null, retryText: null, levelNoted: false, uiSpeaking: false, thinkingSince: 0, contextLost: false, expectingAnswer: false, userTail: "", dialogOpen: false, dialogChars: 0, serverTurnOpen: false, spokeAt: 0, replyAt: 0, playedAt: 0, replyLag: 0, utterNo: 0, resumed: resumed });
-    resetGate();
+    resetGate(); session.langAsks = 0;   // başka dilde konuşunca kaç kez üst üste Türkçe söylemesi istendi (bkz. langAgain)
     setState("live", "Bağlanıyor", "Birkaç saniye sürebilir.");
     session.reconnecting = true; // bağlanırken söylenenler bekletilsin
     session.fault = ""; session.faults = 0;
@@ -2416,6 +2527,9 @@ Kurallar:
 
   // Test kancası (yalnızca ?ws= ile açıldığında)
   if (WS_OVERRIDE) window.__tus = { session, notes, log, cfg, audio, gate, barge, lecture, quiz, qlog, keep, bg, mode: () => mode };
+  if (WS_OVERRIDE) window.__tus.isObjection = isObjection;
+  if (WS_OVERRIDE) window.__tus.langOf = langOf;
+  if (WS_OVERRIDE) Object.assign(window.__tus, { palSpeaking, instruction });
 })();
 </script>
 </body>

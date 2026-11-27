@@ -60,8 +60,17 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
 - 20 Kasım 2026: **7-hydrogen** (iki değişiklik birlikte; aşağıda "Deneme 7-hydrogen") deneme sayfasına kondu.
   Kullanıcı Gemini 4'ü dinleyicide istedi ("Gemini 4 u koyabilir misin 3.8 yerine", "Hydrogen e geçelim"); Hydrogen
   canlı bağlantıyı (Live API) desteklemediği için üç yol soruldu, "Soru modunda (Önerilen)" seçeneğini seçti. O
-  seçenek kapanan iki canlı modelin listeden çıkmasını da içeriyordu. Kullanıcı henüz "tamam" demedi; `index.html`
-  değişmedi. `deneme.html` şu an bu denemeyi gösteriyor.
+  seçenek kapanan iki canlı modelin listeden çıkmasını da içeriyordu. 27 Kasım'da kullanıcı "Bu Denemeyi boşverelim"
+  dedi; `index.html` dosyasına geçmedi. Gerekirse `9fe4b40` sürümündeki `deneme.html` dosyasından alınır. Kapanan iki
+  model bu yüzden ana sayfanın listesinde duruyor.
+- 27 Kasım 2026: **8-sus-dil-itiraz** (üç değişiklik birlikte; aşağıda "Deneme 8-sus-dil-itiraz") deneme sayfasına
+  kondu. Kullanıcı istekleri:
+  - "söze girince hemen susmuyor ve bazen başka dilde yanıt veriyor ikisi de kesinlikle düzelsin"
+  - "Beni yanlış anlayıp gereksiz düzelttiğinde 'ben de öyle dedim zaten' tarzı sözlerime karşılık tepki versin"
+
+  Üçünü birlikte koymayı ayrıca istemedi; üçü aynı anda istendiği ve "tek tek zaman alır" sözü olduğu için birlikte
+  kondu, kendisine bildirildi. Kullanıcı henüz "tamam" demedi; `index.html` değişmedi. `deneme.html` şu an bu
+  denemeyi gösteriyor.
 - Aynı denemeye bir değişiklik eklenirken deneme kimliği aynı bırakılır: kimlik değişirse deneme sayfasındaki
   notların yerine asıl sayfanınkiler kopyalanır.
 
@@ -85,6 +94,10 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
   cümle bir istek olur. İkinci yol: ses 3.8 Live'da kalır, dinleyici düzeltmeden ya da cevaptan önce Hydrogen'e
   araçla danışır; günde ~20 danışma sığar. Yalnızca konuşan model daha dikkatli olsun isteniyorsa listede zaten
   "3.8 Live Extended Thinking" var (ücretsiz, daha yavaş); kullanıcıya söylendi.
+- 27 Kasım: 7-hydrogen bırakıldığı için Google'ın 17 Kasım'da kapattığı `gemini-3.1-flash-live-preview` ve
+  `gemini-2.5-flash-native-audio-preview-12-2025` ana sayfanın model listesinde duruyor. Biri seçili kayıtlıysa oturum
+  açılmaz. 7-hydrogen'deki küçük düzeltme (listeden çıkarmak, listede olmayan kayıtlı modelde 3.8 Live'a dönmek) ayrıca
+  önerilebilir.
 
 ## Çözülen sorun: ses kulaklıkta kesiliyordu (sayfadan değildi)
 
@@ -215,7 +228,7 @@ neden başkadır, o ekranın ve dökümün son satırlarının görüntüsü ist
 Kullanıcı üçünü tablette deneyip onayladı ("Düzeldi şimdilik"). Emirlerin ve üslubun nasıl çalıştığını ayrıca
 anlatmadı; Google'ın hatası bu süre içinde yeniden olup sayfanın toparlayıp toparlamadığı da bilinmiyor.
 
-## Deneme 7-hydrogen (20 Kasım): iki değişiklik birlikte, ayrı ayrı çıkarılabilir
+## Deneme 7-hydrogen (20 Kasım; 27 Kasım'da bırakıldı): iki değişiklik birlikte, ayrı ayrı çıkarılabilir
 
 ### 1. Soruları yazıya döken model: Gemini 4 Hydrogen
 
@@ -273,3 +286,99 @@ Yalnızca kullanıcının görebileceği şeyler:
 
 Ana sayfaya geçerken `deneme.html` dosyasından deneme sarmalı çıkarılır: başlık, robots, şerit, sürüm satırı,
 TRIAL_ID bloğu, `tusddeneme.` öneki. Sürüm satırı yeni tarihle yazılır. Önceki ana sayfa `cca8692`.
+
+## Deneme 8-sus-dil-itiraz (27 Kasım): üç değişiklik birlikte, ayrı ayrı çıkarılabilir
+
+Kod bölümleri yama betiğinde ve sayfadaki yorumlarda şu adlarla geçer:
+- **ortak** `dropRest`: susturulan cevabın Google'ın hâlâ ürettiği geri kalanı çalınmaz ve yazılmaz (`session.dropTurn`).
+  Google "kesildi" ya da "bitti" deyince sıfırlanır. 8a ve 8b kullanır; ikisi birden çıkarılırsa bu da çıkar.
+- **8a** hemen sus · **8b** hep Türkçe · **8c** itiraza tepki.
+
+### 8a. Söze girince hemen sus
+
+Neden (kodda bulundu, sahte Google'la ölçüldü):
+- 4-toplu'nun 3. maddesi ("Kısa araya girme"): dinleyici ~0,2 sn'de duraklıyor, ama 1,5 sn'den kısa sözde siz susunca
+  kaldığı yerden sürüyor; sözünüz o bitince iletiliyordu. Bugünkü ana sayfada 0,25 ve 0,6 sn'lik sözlerde dinleyici
+  0,15-0,22 sn'de duraklayıp her seferinde yeniden konuştu.
+- Duraklama cezası: bir cevapta iki kez boş yere duraklarsa sonraki cevaplarda hiç duraklamıyordu (iki modda da). Soru
+  modunda üçüncü kısa seste duraklamadı; ardından gelen cevapta okuma ancak 0,47 sn'de kesildi.
+
+Yapılan:
+- Dinleyici modunda yüksek sesli söz 0,25 sn'yi (`CUT_MS`) bulunca dinleyici hemen ve tamamen susar. Sözünün kalanı
+  atılır; sözünüz baştan (öncesindeki ~0,4 sn ile) hemen gönderilir. "Dur", "hı hı", "evet" gibi kısa sözler de susturur.
+  0,25 sn'den kısa bir tık susturmaz. Kesilen cevabı istemek için "devam et" ya da "tekrar et" (emir mantığı).
+- Duraklama cezası kaldırıldı. Soru modunda okuma eskisi gibi duraklar; 0,5 sn'den kısa seste sürer, uzunsa durur.
+- Kısık sesler (eşiğin ancak üstü, sızan yankı) susturmaz. 1,5 sn'den uzun sürerse eskisi gibi gönderilir, kararı
+  Google verir.
+- Ölçüm (sahte Google, kulaklık gecikmesi hariç): 0,25 sn'lik sözde 0,22-0,27 sn'de, 0,6 sn'lik sözde ~0,22 sn'de
+  susuyor; yeniden konuşmuyor.
+- Ana sayfaya geçerse 4-toplu'nun 3. maddesinin ve 5-emir-uslup'taki "Bilinen sınır"ın yerine geçer.
+
+### 8b. Hep Türkçe
+
+Neden: canlı model cevabın dilini her sözde yeniden seçiyor. Kısa ya da gürültülü bir söz başka dil sanılınca o dilde
+cevap verebiliyor (https://github.com/openclaw/openclaw/pull/153045; Google forumunda 3.8 Live için de bildiriliyor).
+Bu modellerde `speechConfig.languageCode` yok sayılıyor. Google'ın önerisi, talimata "RESPOND IN {DİL}. YOU MUST RESPOND
+UNMISTAKABLY IN {DİL}." yazmak. Hazır talimatta yalnızca en sonda "Her zaman Türkçe konuş." vardı; düzenlenmiş talimatta
+hiç olmayabilir. Sayfa gelen her dili çalıyordu.
+
+Yapılan:
+- `LANG_NOTE` (Google'ın kalıbı ve Türkçe açıklaması) her talimatın en başına kondu: hazır, düzenlenmiş, soru modu.
+- Sayfa cevabın dökümüne bakar (`langOf`).
+  - Türkçe izi: ç ğ ı ö ş ü İ harfleri ve sık Türkçe sözcükler.
+  - Başka dil izi: Latin dışı yazı, "ə" ve başka dillerin sık sözcükleri. Tıpta kısaltma ya da ad olanlar listede yok:
+    ALL, AS, OR, WHO, His, von, Le Fort, Non-Hodgkin, os, Y …
+- Dinleyici modunda cevap, Türkçe olduğu anlaşılınca çalınır. Belli değilse en çok 1,5 sn bekletilir, sonra çalınır.
+  Başka dildeyse hiç çalınmaz; döküme "susturuldu" olarak yazılır.
+- Çalan bir cevap da susturulur: son 12 sözcükte en az 3 yabancı sözcük olup hiç Türkçe iz yoksa. Bu, soru modunda,
+  düğmeyle sorulan cevaplarda ve cevabın ortasında dil değişirse işe yarar.
+- Ardından yazıyla Türkçe söylemesi istenir (ortada kesildiyse "baştan"). Üst üste en fazla iki kez istenir; Türkçe bir
+  cevap çalınınca sayaç sıfırlanır. Siz o sırada konuşuyorsanız istenmez.
+- Döküme şu satır düşer: "Dinleyici Türkçe dışında bir dilde konuştu (…; duyurulmadı / hemen susturuldu); Türkçe söylemesi
+  istendi." Başka dildeki söz notlara yazılmaz.
+
+Bilinen sınırlar:
+- İspanyolca, Almanca gibi dillerde yalnızca sık sözcükler tanınır; kısa ve belirsiz bir cevap çalınabilir.
+- Türkçe bir cevap yalnızca ilk sözcükleri terimse 1,5 sn'ye kadar gecikir.
+
+### 8c. İtiraza tepki
+
+Neden: Ekim'de eklenen "benzer ses" notu (`HEARING_NOTE`) "Aday 'kromofob dedim' gibi netleştirirse yalnızca 'Tamam'
+de" diyordu. Sayfa "Tamam"ı duyurmadığı için itiraz cevapsız kalıyordu. Sayfa yalnızca soruları ve emirleri yeniden
+iletiyordu.
+
+Yapılan:
+- `HEARING_NOTE` değişti: netleştirme ya da itirazda "Tamam" deyip geçme, kısa bir tepki ver. Yanlış duyduysan kabul
+  et ("Haklısın, yanlış duymuşum."); aday gerçekten başka bir şey söylediyse neyi duyduğunu ve doğrusunu söyle.
+- Sayfa itirazı tanır (`isObjection`), ama yalnızca dinleyici az önce konuşmuşken.
+  - Tanıdıkları: "ben de öyle dedim zaten", "zaten onu söyledim", "öyle dedim ya", "öyle demedim", "yanlış duydun",
+    "aynısını söyledim", "X dedim", "X dedim, Y değil".
+  - Tanımadıkları: "ben de öyle düşünüyorum", "hocam öyle demişti", "zaten bu yüzden …".
+- İtiraza verilen kısa onay ("Haklısın.") çalınır.
+- Dinleyici yalnızca "Tamam" derse ya da 4 sn ses gelmezse itiraz bir kez yazıyla iletilir: dinleyicinin son sözü,
+  itiraz ve "kısa tepki ver, Tamam deme". Döküme şu satır düşer: "Dinleyici itirazınıza yalnızca “…” dedi (bu
+  duyurulmaz); tepki vermesi istendi."
+- Kabul cümlesi notlara yazılmaz; ardından bilgi varsa o yazılır.
+
+### Denemeler (sahte Google ve sahte mikrofonla, gerçek zamanlı)
+
+`live8_test.py` ve `patch_8.py` depoda değildir. Sahte mikrofon, düzeyi elle verilen bir tondur. Sahte Google cevap
+sesini ve dökümünü, "kesildi" ve "bitti" mesajlarını gönderir.
+
+Sonuçlar:
+- 66 denetim deneme sayfasında da ana sayfa kopyasında da geçti.
+- Her değişiklik tek başına da denendi: ortak+8a 30/30, ortak+8b 29/29, 8c 17/17.
+- Aynı denetimler bugünkü ana sayfada yeni maddelerde başarısız. Eski davranış maddeleri (dolgu susturma, soruyu ve
+  emri yeniden iletme, notlar) orada da geçiyor.
+
+Yalnızca kullanıcının görebileceği şeyler:
+- Tablette ve Bluetooth kulaklıkla gerçekten hemen susuyor mu (kulaklığın gecikmesi eklenir)?
+- Öksürük, sandalye gibi seslerle boş yere susuyor mu?
+- Dil kalıbı başka dile geçmeyi azaltıyor mu; dökümde "Türkçe dışında" satırı ne sıklıkla görünüyor?
+- İtiraza tepkisi doğal mı; yeniden iletme gereksiz yerde devreye giriyor mu?
+
+Şikâyet gelirse önce dökümdeki "Türkçe dışında", "itirazınıza" ve "susturuldu" satırlarına bakılır.
+
+Ana sayfaya geçerken `deneme.html` dosyasından deneme sarmalı çıkarılır: başlık, robots, şerit, sürüm satırı,
+TRIAL_ID bloğu, `tusddeneme.` öneki. Sürüm satırı yeni tarihle yazılır. Önceki ana sayfa `cca8692`. Biri çıkarılacaksa
+ilgili kod elle ayıklanır (bölüm adları yorumlarda geçer) ve sonuç yine önce deneme sayfasına konur.
