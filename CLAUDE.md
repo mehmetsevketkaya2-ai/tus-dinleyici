@@ -69,8 +69,9 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
   - "Beni yanlış anlayıp gereksiz düzelttiğinde 'ben de öyle dedim zaten' tarzı sözlerime karşılık tepki versin"
 
   Üçünü birlikte koymayı ayrıca istemedi; üçü aynı anda istendiği ve "tek tek zaman alır" sözü olduğu için birlikte
-  kondu, kendisine bildirildi. Kullanıcı henüz "tamam" demedi; `index.html` değişmedi. `deneme.html` şu an bu
-  denemeyi gösteriyor.
+  kondu, kendisine bildirildi. 4 Aralık'ta kullanıcı "Tamam" dedi ve üçü birden `index.html` dosyasına geçti
+  ("Sürüm: 4 Aralık 2026"). Önceki ana sayfa `cca8692`. `deneme.html` şu an bu denemeyi gösteriyor; ana sayfayla aynı
+  işi yapar.
 - Aynı denemeye bir değişiklik eklenirken deneme kimliği aynı bırakılır: kimlik değişirse deneme sayfasındaki
   notların yerine asıl sayfanınkiler kopyalanır.
 
@@ -130,6 +131,7 @@ sayfalarında durur (`de58890` sürümündeki `deneme.html`: yalnız 1; `e85ef1f
    az önce konuşmuşken soru sözcüğüyle ya da "… peki" ile biten sözler de sayılır.
 3. **Kısa araya girme**: dinleyici konuşurken söylenen 1,5 sn'den kısa söz atılmaz; dinleyici cümlesini
    bitirir, söz o bitince iletilir (0,3 sn'den kısa sesler atılır). Uzun sözde eskisi gibi kalan cevap bırakılır.
+   4 Aralık'tan beri ana sayfada bunun yerine 8a geçerli: dinleyici modunda kısa söz de dinleyiciyi hemen susturur.
 4. **"Nerede kalmıştık?"**: talimata not eklenir (kalınan yeri tek cümleyle hatırlat, konu dışı sözleri sayma).
    "Kaldığın yerden devam et" ile başlayan ya da bağlamı kaybolan oturuma dökümün son ~1400 karakteri verilir;
    "Yeni ders"te verilmez.
@@ -173,6 +175,7 @@ Yapılan:
 
 Bilinen sınır: dinleyici konuşurken söylenen 1,5 sn'den kısa söz, kullanıcının kendi kuralıyla, dinleyici cümlesini
 bitirince iletilir. Yani kısa bir "dur" onu anında susturmaz; anında susturmak için daha uzun konuşmak gerekir.
+4 Aralık'tan beri geçerli değil: 8a ile kısa bir "dur" da dinleyiciyi hemen susturur.
 
 ### 2. Sıcak üslup
 
@@ -287,7 +290,7 @@ Yalnızca kullanıcının görebileceği şeyler:
 Ana sayfaya geçerken `deneme.html` dosyasından deneme sarmalı çıkarılır: başlık, robots, şerit, sürüm satırı,
 TRIAL_ID bloğu, `tusddeneme.` öneki. Sürüm satırı yeni tarihle yazılır. Önceki ana sayfa `cca8692`.
 
-## Deneme 8-sus-dil-itiraz (27 Kasım): üç değişiklik birlikte, ayrı ayrı çıkarılabilir
+## Ana sayfadaki üç değişiklik (8-sus-dil-itiraz, 27 Kasım; 4 Aralık'ta ana sayfaya geçti), ayrı ayrı çıkarılabilir
 
 Kod bölümleri yama betiğinde ve sayfadaki yorumlarda şu adlarla geçer:
 - **ortak** `dropRest`: susturulan cevabın Google'ın hâlâ ürettiği geri kalanı çalınmaz ve yazılmaz (`session.dropTurn`).
@@ -312,7 +315,7 @@ Yapılan:
   Google verir.
 - Ölçüm (sahte Google, kulaklık gecikmesi hariç): 0,25 sn'lik sözde 0,22-0,27 sn'de, 0,6 sn'lik sözde ~0,22 sn'de
   susuyor; yeniden konuşmuyor.
-- Ana sayfaya geçerse 4-toplu'nun 3. maddesinin ve 5-emir-uslup'taki "Bilinen sınır"ın yerine geçer.
+- Ana sayfada 4-toplu'nun 3. maddesinin ve 5-emir-uslup'taki "Bilinen sınır"ın yerine geçti.
 
 ### 8b. Hep Türkçe
 
@@ -379,6 +382,6 @@ Yalnızca kullanıcının görebileceği şeyler:
 
 Şikâyet gelirse önce dökümdeki "Türkçe dışında", "itirazınıza" ve "susturuldu" satırlarına bakılır.
 
-Ana sayfaya geçerken `deneme.html` dosyasından deneme sarmalı çıkarılır: başlık, robots, şerit, sürüm satırı,
-TRIAL_ID bloğu, `tusddeneme.` öneki. Sürüm satırı yeni tarihle yazılır. Önceki ana sayfa `cca8692`. Biri çıkarılacaksa
-ilgili kod elle ayıklanır (bölüm adları yorumlarda geçer) ve sonuç yine önce deneme sayfasına konur.
+4 Aralık'ta ana sayfaya geçti: `deneme.html` dosyasından deneme sarmalı çıkarıldı, sürüm satırı "4 Aralık 2026" oldu.
+Geri dönmek gerekirse önceki ana sayfa `cca8692`. Biri çıkarılacaksa ilgili kod elle ayıklanır (bölüm adları
+yorumlarda geçer) ve sonuç yine önce deneme sayfasına konur.
