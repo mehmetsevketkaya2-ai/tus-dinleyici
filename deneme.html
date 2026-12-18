@@ -178,7 +178,7 @@ a { color: var(--hema); }
 </head>
 <body>
 <div class="wrap">
-  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Denenen değişiklik: dinleyici Gemini 4 Live ile konuşur (Google’ın 2 Aralık’ta çıkardığı yeni canlı model; daha hızlı cevap vermesi bekleniyor). Ayarlar’da model “Gemini 4 Live” görünmeli; 3.8 Live yedek olarak listede duruyor. Soruları yazıya döken model değişmedi (3.8 Flash). Anahtar ve ayarlar asıl sayfadan alınır. Notlar burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
+  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Şu an ana sayfayla aynı: dinleyici Gemini 4 Live ile konuşur, kapanmış eski modeller listeden çıktı. Anahtar ve ayarlar asıl sayfadan alınır. Notlar burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
   <header>
     <h1>TUS Dinleyici <small id="tagline">Siz anlatın, o dinlesin. Yalnızca önemli bir eksik ya da yanlış olduğunda konuşur.</small></h1>
     <div class="clock" id="clock" aria-label="Süre">00:00</div>
@@ -306,8 +306,6 @@ a { color: var(--hema); }
             <option value="gemini-4-live">Gemini 4 Live (önerilen)</option>
             <option value="gemini-3.8-live">Gemini 3.8 Live (önceki)</option>
             <option value="gemini-3.8-live-extended-thinking">Gemini 3.8 Live Extended Thinking (daha dikkatli, biraz yavaş)</option>
-            <option value="gemini-3.1-flash-live-preview">Gemini 3.1 Flash Live (eski)</option>
-            <option value="gemini-2.5-flash-native-audio-preview-12-2025">Gemini 2.5 Flash Native Audio (eski)</option>
           </select>
           <span class="hint">Ayar değişiklikleri bir sonraki başlatmada geçerli olur.</span>
         </div>
@@ -343,7 +341,7 @@ a { color: var(--hema); }
         <span><b>Kulaklık kullanın.</b> Hoparlörden çıkan ses mikrofona geri dönerse dinleyici kendi sesini sizin sözünüz sanabilir.</span>
         <span>Mikrofon izni sorulursa <b>İzin ver</b>'e basın. Sayfayı Chrome ya da Edge ile açın.</span>
       </div>
-      <div class="hint" style="margin-top:14px">Deneme sayfası (9-gemini4live): asıl sayfa “4 Aralık 2026” + denenen değişiklikler. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
+      <div class="hint" style="margin-top:14px">Deneme sayfası (9-gemini4live): asıl sayfa “18 Aralık 2026” + denenen değişiklikler. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
       <div class="hint" id="diag"></div>
     </details>
   </section>
@@ -582,7 +580,7 @@ Son bölüm (eskiden yeniye):`;
     els.voice.value = cfg.voice;
     if (els.voice.value !== cfg.voice) els.voice.value = "Kore";
     els.model.value = cfg.model;
-    if (els.model.value !== cfg.model) els.model.value = "gemini-4-live";
+    if (els.model.value !== cfg.model) { els.model.value = "gemini-4-live"; cfg.model = "gemini-4-live"; }   // listede olmayan (kapanmış) model kayıtlıysa 4 Live
     els.topic.value = cfg.topic;
     els.prompt.value = cfg.customPrompt || DEFAULT_PROMPT;
     els.promptStatus.textContent = cfg.customPrompt ? "Düzenlenmiş talimat kullanılıyor." : "";

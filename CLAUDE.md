@@ -62,7 +62,7 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
   canlı bağlantıyı (Live API) desteklemediği için üç yol soruldu, "Soru modunda (Önerilen)" seçeneğini seçti. O
   seçenek kapanan iki canlı modelin listeden çıkmasını da içeriyordu. 27 Kasım'da kullanıcı "Bu Denemeyi boşverelim"
   dedi; `index.html` dosyasına geçmedi. Gerekirse `9fe4b40` sürümündeki `deneme.html` dosyasından alınır. Kapanan iki
-  model bu yüzden ana sayfanın listesinde duruyor.
+  model bu yüzden ana sayfanın listesinde kaldı; 18 Aralık'ta 9 ile çıkarıldı.
 - 27 Kasım 2026: **8-sus-dil-itiraz** (üç değişiklik birlikte; aşağıda "Deneme 8-sus-dil-itiraz") deneme sayfasına
   kondu. Kullanıcı istekleri:
   - "söze girince hemen susmuyor ve bazen başka dilde yanıt veriyor ikisi de kesinlikle düzelsin"
@@ -74,8 +74,11 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
 - 18 Aralık 2026: **9-gemini4live** (tek değişiklik; aşağıda "Deneme 9-gemini4live") deneme sayfasına kondu. Kullanıcı
   "gemini 4 live çıktı mı" diye sordu, sonra "Koy" dedi. Yazıya döken modelin de 4 olup olmayacağını sordu; önerim canlı
   modelin 4 Live olması, yazıya dökenin 3.8 Flash'ta kalmasıydı (Hydrogen'in ücretsiz sınırı düşük, 7-hydrogen bırakılmıştı),
-  "Ok" dedi. Kapanan iki eski modelin listeden çıkması da soruldu, açık cevap vermedi; çıkarılmadı. `deneme.html` şu an
-  bu denemeyi gösteriyor.
+  "Ok" dedi. Kapanan iki eski modelin listeden çıkması da soruldu, o an açık cevap vermedi. Aynı gün 22:47'de "Uygula ve
+  kapanmış modelleri de listeden çıkar" dedi: 4 Live ve liste temizliği birlikte `index.html` dosyasına geçti ("Sürüm: 18
+  Aralık 2026"). Liste temizliği deneme sayfasından geçmedi; kullanıcı ikisini birlikte uygulamayı istedi, kendisine
+  bildirildi. 4 Live'ı tablette denediğini ayrıca söylemedi. Önceki ana sayfa `66600c6`. `deneme.html` şu an ana sayfayla
+  aynı işi yapar (deneme kimliği yine 9-gemini4live).
 - Aynı denemeye bir değişiklik eklenirken deneme kimliği aynı bırakılır: kimlik değişirse deneme sayfasındaki
   notların yerine asıl sayfanınkiler kopyalanır.
 
@@ -99,10 +102,6 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
   cümle bir istek olur. İkinci yol: ses 3.8 Live'da kalır, dinleyici düzeltmeden ya da cevaptan önce Hydrogen'e
   araçla danışır; günde ~20 danışma sığar. Yalnızca konuşan model daha dikkatli olsun isteniyorsa listede zaten
   "3.8 Live Extended Thinking" var (ücretsiz, daha yavaş); kullanıcıya söylendi.
-- 27 Kasım: 7-hydrogen bırakıldığı için Google'ın 17 Kasım'da kapattığı `gemini-3.1-flash-live-preview` ve
-  `gemini-2.5-flash-native-audio-preview-12-2025` ana sayfanın model listesinde duruyor. Biri seçili kayıtlıysa oturum
-  açılmaz. 7-hydrogen'deki küçük düzeltme (listeden çıkarmak, listede olmayan kayıtlı modelde 3.8 Live'a dönmek) ayrıca
-  önerilebilir.
 
 ## Çözülen sorun: ses kulaklıkta kesiliyordu (sayfadan değildi)
 
@@ -390,7 +389,7 @@ Yalnızca kullanıcının görebileceği şeyler:
 Geri dönmek gerekirse önceki ana sayfa `cca8692`. Biri çıkarılacaksa ilgili kod elle ayıklanır (bölüm adları
 yorumlarda geçer) ve sonuç yine önce deneme sayfasına konur.
 
-## Deneme 9-gemini4live (18 Aralık): canlı model Gemini 4 Live (tek değişiklik)
+## Ana sayfadaki iki değişiklik (9-gemini4live, 18 Aralık): canlı model Gemini 4 Live; kapanmış modeller listeden çıktı
 
 Gemini 4 Live (`gemini-4-live`, 2 Aralık 2026) Live API'de çalışan yeni canlı modeldir; 3.8 Live ile 3.8 Live Extended
 Thinking'in yerine geçer (düşünme düzeyi aynı modelde seçilir). Üçüncü taraf kaynaklara göre ücretsiz katmanda var
@@ -401,7 +400,7 @@ kapanış tarihi açıklanmadı.
 
 Yapılan:
 - Model listesinin başına "Gemini 4 Live (önerilen)" geldi; "Gemini 3.8 Live (önceki)" ve Extended Thinking yedek olarak
-  kaldı. Kapanan 3.1 ve 2.5 de listede (kullanıcı ayrıca istemedi).
+  kaldı.
 - Seçim yeni kayıt adında (`model2`): eski seçim (`model`) okunmaz, herkes 4 Live ile başlar. Eski kayıt silinmez; önceki
   ana sayfaya dönülürse o kendi seçimini bulur.
 - Kurulum mesajı değişmedi: düşünme düzeyi gönderilmez (Google'a göre en hızlı ayar), proaktif ses zaten `true` gidiyor,
@@ -426,5 +425,16 @@ Yalnızca kullanıcının görebileceği şeyler:
 Şikâyet gelirse önce dökümdeki "Türkçe dışında", "susturuldu" satırlarına ve durdu ekranındaki Google yanıtına bakılır;
 geçici çözüm Ayarlar'dan 3.8 Live'ı seçmektir.
 
-Ana sayfaya geçerken `deneme.html` dosyasından deneme sarmalı çıkarılır (başlık, robots, şerit, sürüm satırı, TRIAL_ID
-bloğu, `tusddeneme.` öneki) ve sürüm satırı yeni tarihle yazılır. Önceki ana sayfa `66600c6`.
+### Ek: kapanmış iki model listeden çıktı (doğrudan ana sayfaya, kullanıcının isteğiyle)
+
+- `gemini-3.1-flash-live-preview` ve `gemini-2.5-flash-native-audio-preview-12-2025` seçenekleri silindi. Liste: 4 Live,
+  3.8 Live, 3.8 Live Extended Thinking.
+- Kayıtlı model listede yoksa seçim kutusu da oturum da 4 Live kullanır (eskiden kutu başka, oturum kayıtlı ölü modelle
+  açılıyordu). `renderSettings` içinde, açılışta.
+- Denemeler (`patch_9b.py`, `test9b.py` depoda değildir): kayıtlı 3.1'de oturum 4 Live ile açılır, Extended Thinking
+  korunur, liste üç model. 4 Live denetimleriyle birlikte 38/38 (ana sayfa ve deneme kopyası); 8'in 66 denetimi yeni ana
+  sayfada geçti. Bugünkü (4 Aralık) ana sayfada yeni maddeler başarısız.
+
+18 Aralık'ta ana sayfaya geçti: sürüm satırı "18 Aralık 2026". Geri dönmek gerekirse önceki ana sayfa `66600c6`.
+Kullanıcı yalnızca 4 Live'ı geri almak isterse Ayarlar'dan 3.8 Live'ı seçmesi yeter; kodla geri almak için `patch_9.py`
+farkı elle ayıklanır (liste, `model2` kaydı) ve sonuç önce deneme sayfasına konur.
