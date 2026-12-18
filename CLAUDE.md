@@ -70,8 +70,12 @@ denemede bir kez kopyalar. Asıl sayfanın kayıtlarına hiçbir zaman yazmaz.
 
   Üçünü birlikte koymayı ayrıca istemedi; üçü aynı anda istendiği ve "tek tek zaman alır" sözü olduğu için birlikte
   kondu, kendisine bildirildi. 4 Aralık'ta kullanıcı "Tamam" dedi ve üçü birden `index.html` dosyasına geçti
-  ("Sürüm: 4 Aralık 2026"). Önceki ana sayfa `cca8692`. `deneme.html` şu an bu denemeyi gösteriyor; ana sayfayla aynı
-  işi yapar.
+  ("Sürüm: 4 Aralık 2026"). Önceki ana sayfa `cca8692`.
+- 18 Aralık 2026: **9-gemini4live** (tek değişiklik; aşağıda "Deneme 9-gemini4live") deneme sayfasına kondu. Kullanıcı
+  "gemini 4 live çıktı mı" diye sordu, sonra "Koy" dedi. Yazıya döken modelin de 4 olup olmayacağını sordu; önerim canlı
+  modelin 4 Live olması, yazıya dökenin 3.8 Flash'ta kalmasıydı (Hydrogen'in ücretsiz sınırı düşük, 7-hydrogen bırakılmıştı),
+  "Ok" dedi. Kapanan iki eski modelin listeden çıkması da soruldu, açık cevap vermedi; çıkarılmadı. `deneme.html` şu an
+  bu denemeyi gösteriyor.
 - Aynı denemeye bir değişiklik eklenirken deneme kimliği aynı bırakılır: kimlik değişirse deneme sayfasındaki
   notların yerine asıl sayfanınkiler kopyalanır.
 
@@ -385,3 +389,42 @@ Yalnızca kullanıcının görebileceği şeyler:
 4 Aralık'ta ana sayfaya geçti: `deneme.html` dosyasından deneme sarmalı çıkarıldı, sürüm satırı "4 Aralık 2026" oldu.
 Geri dönmek gerekirse önceki ana sayfa `cca8692`. Biri çıkarılacaksa ilgili kod elle ayıklanır (bölüm adları
 yorumlarda geçer) ve sonuç yine önce deneme sayfasına konur.
+
+## Deneme 9-gemini4live (18 Aralık): canlı model Gemini 4 Live (tek değişiklik)
+
+Gemini 4 Live (`gemini-4-live`, 2 Aralık 2026) Live API'de çalışan yeni canlı modeldir; 3.8 Live ile 3.8 Live Extended
+Thinking'in yerine geçer (düşünme düzeyi aynı modelde seçilir). Üçüncü taraf kaynaklara göre ücretsiz katmanda var
+(dakikada 65 bin token; günlük sınır yayımlanmamış), 3.8 Live'dan 3 kattan hızlı (ilk ses 0,39 sn), cevapların çoğu dolgu
+sözle başlıyor. Bilinen API farkları (üçüncü taraf deneme): proaktif ses kapatılamaz (`proactiveAudio: false` oturumu
+kapatır), duygulu konuşma (`enableAffectiveDialog`) 1007 ile reddedilir, yalnızca ses çıkışı (TEXT 1007). 3.8 Live için
+kapanış tarihi açıklanmadı.
+
+Yapılan:
+- Model listesinin başına "Gemini 4 Live (önerilen)" geldi; "Gemini 3.8 Live (önceki)" ve Extended Thinking yedek olarak
+  kaldı. Kapanan 3.1 ve 2.5 de listede (kullanıcı ayrıca istemedi).
+- Seçim yeni kayıt adında (`model2`): eski seçim (`model`) okunmaz, herkes 4 Live ile başlar. Eski kayıt silinmez; önceki
+  ana sayfaya dönülürse o kendi seçimini bulur.
+- Kurulum mesajı değişmedi: düşünme düzeyi gönderilmez (Google'a göre en hızlı ayar), proaktif ses zaten `true` gidiyor,
+  duygulu konuşma gönderilmiyordu. 4 Live bir alanı reddederse sayfanın sadeleştirme basamakları eskisi gibi çalışır.
+- Yazıya döken model değişmedi (3.8 Flash).
+- Deneme sarmalı (`build_deneme.py`): `model2` asıl sayfada yoksa kopyalanmaz, deneme sayfasının kendi seçimi kalır.
+
+Denemeler (sahte Google; `test9.py` depoda değildir): 30 denetim deneme sayfasında ve ana sayfa kopyasında geçti (varsayılan
+4 Live, eski kayıtta 3.8 seçiliyken de 4 Live, kurulum alanları, seçim `model2`'ye yazılır ve yeniden açılışta kalır, deneme
+sayfası `tusd.` kayıtlarına yazmaz, dolguyla başlayan cevap çalınır ve notlara yazılır, 1007 retten sonra sadeleştirip 4
+Live'la bağlanır). Bugünkü ana sayfada yeni maddeler başarısız, eski maddeler geçiyor. 8'in 66 denetimi deneme sayfasında
+yine geçti.
+
+Yalnızca kullanıcının görebileceği şeyler:
+- Gerçek Google `gemini-4-live`'ı bu anahtarla kabul ediyor mu; ücretsiz sınıra uzun derste takılıyor mu ("Ücretsiz
+  kullanım sınırına ulaşıldı").
+- Gerçekten daha hızlı mı; Türkçesi ve tıbbi doğruluğu 3.8 kadar iyi mi.
+- Dolgu sözler: Türkçe dolgu cevabı biraz geciktirir (ilk anlamlı söz gelince çalınır); İngilizce dolgu ("Okay, so…")
+  8b'ye takılır, o cevap susturulur ve Türkçe söylemesi istenir.
+- Proaktif ses hep açık: gereksiz yere araya girip girmediği.
+
+Şikâyet gelirse önce dökümdeki "Türkçe dışında", "susturuldu" satırlarına ve durdu ekranındaki Google yanıtına bakılır;
+geçici çözüm Ayarlar'dan 3.8 Live'ı seçmektir.
+
+Ana sayfaya geçerken `deneme.html` dosyasından deneme sarmalı çıkarılır (başlık, robots, şerit, sürüm satırı, TRIAL_ID
+bloğu, `tusddeneme.` öneki) ve sürüm satırı yeni tarihle yazılır. Önceki ana sayfa `66600c6`.

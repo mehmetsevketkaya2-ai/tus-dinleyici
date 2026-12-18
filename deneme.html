@@ -178,7 +178,7 @@ a { color: var(--hema); }
 </head>
 <body>
 <div class="wrap">
-  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Denenen üç değişiklik: 1) Söze girince dinleyici hemen ve tamamen susar; kısa bir söz de susturur. 2) Dinleyici hep Türkçe konuşur; başka dilde başlarsa o söz duyurulmaz ya da hemen kesilir ve Türkçe söylemesi istenir. 3) Sizi yanlış duyup düzelttiğinde “ben de öyle dedim zaten” gibi sözlerinize tepki verir. Anahtar ve ayarlar asıl sayfadan alınır. Notlar burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
+  <div id="trialBar" style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fde68a;color:#422006;font:600 14px/1.45 system-ui,sans-serif">Deneme sayfası · Denenen değişiklik: dinleyici Gemini 4 Live ile konuşur (Google’ın 2 Aralık’ta çıkardığı yeni canlı model; daha hızlı cevap vermesi bekleniyor). Ayarlar’da model “Gemini 4 Live” görünmeli; 3.8 Live yedek olarak listede duruyor. Soruları yazıya döken model değişmedi (3.8 Flash). Anahtar ve ayarlar asıl sayfadan alınır. Notlar burada ayrı tutulur; asıl sayfadakilere dokunulmaz. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/" style="color:inherit">Asıl sayfaya dön</a></div>
   <header>
     <h1>TUS Dinleyici <small id="tagline">Siz anlatın, o dinlesin. Yalnızca önemli bir eksik ya da yanlış olduğunda konuşur.</small></h1>
     <div class="clock" id="clock" aria-label="Süre">00:00</div>
@@ -303,7 +303,8 @@ a { color: var(--hema); }
           </select>
           <label for="model" style="margin-top:10px">Model</label>
           <select id="model">
-            <option value="gemini-3.8-live">Gemini 3.8 Live (önerilen)</option>
+            <option value="gemini-4-live">Gemini 4 Live (önerilen)</option>
+            <option value="gemini-3.8-live">Gemini 3.8 Live (önceki)</option>
             <option value="gemini-3.8-live-extended-thinking">Gemini 3.8 Live Extended Thinking (daha dikkatli, biraz yavaş)</option>
             <option value="gemini-3.1-flash-live-preview">Gemini 3.1 Flash Live (eski)</option>
             <option value="gemini-2.5-flash-native-audio-preview-12-2025">Gemini 2.5 Flash Native Audio (eski)</option>
@@ -342,7 +343,7 @@ a { color: var(--hema); }
         <span><b>Kulaklık kullanın.</b> Hoparlörden çıkan ses mikrofona geri dönerse dinleyici kendi sesini sizin sözünüz sanabilir.</span>
         <span>Mikrofon izni sorulursa <b>İzin ver</b>'e basın. Sayfayı Chrome ya da Edge ile açın.</span>
       </div>
-      <div class="hint" style="margin-top:14px">Deneme sayfası (8-sus-dil-itiraz): asıl sayfa “11 Ekim 2026” + denenen değişiklikler. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
+      <div class="hint" style="margin-top:14px">Deneme sayfası (9-gemini4live): asıl sayfa “4 Aralık 2026” + denenen değişiklikler. <a href="https://mehmetsevketkaya2-ai.github.io/tus-dinleyici/">Asıl sayfaya dön</a></div>
       <div class="hint" id="diag"></div>
     </details>
   </section>
@@ -518,9 +519,10 @@ Son bölüm (eskiden yeniye):`;
   // Deneme sayfası: kayıtlar ayrı tutulur ("tusddeneme."); asıl sayfanın kayıtları yalnızca okunur, onlara yazılmaz.
   // Anahtar ve ayarlar her açılışta asıl sayfadan alınır. Notlar ve döküm, her yeni denemede bir kez asıl sayfadan
   // kopyalanır (değişiklik hemen görülebilsin diye); sonrası ayrıdır.
-  const TRIAL_ID = "8-sus-dil-itiraz";
+  const TRIAL_ID = "9-gemini4live";
   try {
-    ["key", "silence", "voice", "model", "topic", "prompt6", "levels", "qkey", "exmodel", "lockrun"].forEach(k => { const v = localStorage.getItem("tusd." + k); if (v !== null) localStorage.setItem("tusddeneme." + k, v); else localStorage.removeItem("tusddeneme." + k); });
+    ["key", "silence", "voice", "topic", "prompt6", "levels", "qkey", "exmodel", "lockrun"].forEach(k => { const v = localStorage.getItem("tusd." + k); if (v !== null) localStorage.setItem("tusddeneme." + k, v); else localStorage.removeItem("tusddeneme." + k); });
+    ["model2"].forEach(k => { const v = localStorage.getItem("tusd." + k); if (v !== null) localStorage.setItem("tusddeneme." + k, v); });
     if (localStorage.getItem("tusddeneme.trial") !== TRIAL_ID) {
       const v = localStorage.getItem("tusd.lecture");
       if (v !== null) localStorage.setItem("tusddeneme.lecture", v); else localStorage.removeItem("tusddeneme.lecture");
@@ -559,7 +561,7 @@ Son bölüm (eskiden yeniye):`;
     key: store.get("key", ""),
     silence: 0.5,   // bekleme süresi sabit: siz yarım saniye susunca dinleyici söz alabilir (ayar kaldırıldı)
     voice: store.get("voice", "Kore"),
-    model: store.get("model", "gemini-3.8-live"),
+    model: store.get("model2", "gemini-4-live"),   // 9: yeni kayıt adı; eski seçim ("model") okunmaz, herkes Gemini 4 Live ile başlar
     topic: store.get("topic", ""),
     customPrompt: store.get("prompt6", ""),
     quizKey: store.get("qkey", ""),
@@ -580,7 +582,7 @@ Son bölüm (eskiden yeniye):`;
     els.voice.value = cfg.voice;
     if (els.voice.value !== cfg.voice) els.voice.value = "Kore";
     els.model.value = cfg.model;
-    if (els.model.value !== cfg.model) els.model.value = "gemini-3.8-live";
+    if (els.model.value !== cfg.model) els.model.value = "gemini-4-live";
     els.topic.value = cfg.topic;
     els.prompt.value = cfg.customPrompt || DEFAULT_PROMPT;
     els.promptStatus.textContent = cfg.customPrompt ? "Düzenlenmiş talimat kullanılıyor." : "";
@@ -605,7 +607,7 @@ Son bölüm (eskiden yeniye):`;
   $("showKey").onclick = (e) => { const shown = els.apiKey.type === "text"; els.apiKey.type = shown ? "password" : "text"; e.target.textContent = shown ? "Göster" : "Gizle"; };
   $("forgetKey").onclick = () => { cfg.key = ""; store.del("key"); els.apiKey.value = ""; renderSettings(); };
   els.voice.onchange = () => { cfg.voice = els.voice.value; store.set("voice", cfg.voice); };
-  els.model.onchange = () => { cfg.model = els.model.value; store.set("model", cfg.model); };
+  els.model.onchange = () => { cfg.model = els.model.value; store.set("model2", cfg.model); };
   els.topic.onchange = () => { cfg.topic = els.topic.value.trim(); store.set("topic", cfg.topic); };
   els.prompt.onchange = () => {
     const v = els.prompt.value.trim();
@@ -1256,7 +1258,8 @@ Son bölüm (eskiden yeniye):`;
       s.contextWindowCompression = { slidingWindow: {} };
     }
     if (level <= 4) s.sessionResumption = session.handle ? { handle: session.handle } : {};
-    if (level === 0) s.proactivity = { proactiveAudio: true };
+    if (level === 0) s.proactivity = { proactiveAudio: true };   // Gemini 4 Live'da proaktif ses hep açık; kapatmak (false) oturumu kapatır
+    // Düşünme düzeyi gönderilmez: Gemini 4 Live'ın en hızlı ayarı budur. Duygulu konuşma (enableAffectiveDialog) 4 Live'da reddedilir.
     return { setup: s };
   }
 
